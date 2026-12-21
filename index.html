@@ -647,6 +647,10 @@
           <select id="b-advisor" required></select>
         </div>
       </div>
+
+      <!-- 預約衝突 / 間隔不到 1 小時即時提醒 -->
+      <div id="bookingConflictAlert" style="display:none; margin-top:12px; padding:10px 12px; border-radius:6px; font-size:13px; font-weight:600;"></div>
+
       <div style="margin-top: 14px;">
         <button type="submit" class="btn-primary">建立預約並產生 Google 提醒</button>
       </div>
@@ -799,7 +803,10 @@
     document.querySelectorAll(".panel").forEach(p => {
       p.classList.toggle("active", p.id === "panel-" + tab);
     });
-    if (tab === "booking") populateAdvisorSelects();
+    if (tab === "booking") {
+      populateAdvisorSelects();
+      checkBookingConflictUI();
+    }
     if (tab === "admin") renderAdmin();
   }
 
@@ -811,7 +818,10 @@
     renderSheet();
     prefillStartKm();
     const bModel = document.getElementById("b-model");
-    if (bModel) bModel.value = model;
+    if (bModel) {
+      bModel.value = model;
+      checkBookingConflictUI();
+    }
   }
 
   function setMode(mode) {
@@ -1036,19 +1046,103 @@
     }).join("");
   }
 
+  // 將 "10:00-11:00" 轉成開始與結束的分鐘數
+  function parseSlotMinutes(slot) {
+    const [startStr, endStr] = (slot || "").split("-");
+    if (!startStr || !endStr) return null;
+    const toMin = t => {
+      const [h, m] = t.trim().split(":").map(Number);
+      return h * 60 + m;
+    };
+    return { start: toMin(startStr), end: toMin(endStr) };
+  }
+
+  // 檢查同車型、同日期是否有重疊或間隔不到 1 小時（60 分鐘）
+  function findBookingConflicts(model, date, slot) {
+    const target = parseSlotMinutes(slot);
+    if (!model || !date || !target) return [];
+
+    return state.bookings
+      .filter(b => b.model === model && formatDate(b.date) === date)
+      .map(b => {
+        const cur = parseSlotMinutes(b.slot);
+        if (!cur) return null;
+
+        const isOverlap = target.start < cur.end && target.end > cur.start;
+        const gap = Math.max(target.start - cur.end, cur.start - target.end);
+
+        if (isOverlap) {
+          return { booking: b, type: "overlap", gap: 0 };
+        }
+        if (gap < 60) {
+          return { booking: b, type: "close", gap };
+        }
+        return null;
+      })
+      .filter(Boolean);
+  }
+
+  // 即時更新表單下方的警告訊息
+  function checkBookingConflictUI() {
+    const alertEl = document.getElementById("bookingConflictAlert");
+    if (!alertEl) return;
+
+    const model = document.getElementById("b-model").value;
+    const date = document.getElementById("b-date").value;
+    const slot = document.getElementById("b-slot").value;
+    const conflicts = findBookingConflicts(model, date, slot);
+
+    if (conflicts.length === 0) {
+      alertEl.style.display = "none";
+      alertEl.innerHTML = "";
+      return;
+    }
+
+    const hasOverlap = conflicts.some(c => c.type === "overlap");
+    alertEl.style.display = "block";
+    alertEl.style.background = hasOverlap ? "#fee2e2" : "#fef3c7";
+    alertEl.style.color = hasOverlap ? "#991b1b" : "#92400e";
+    alertEl.style.border = hasOverlap ? "1px solid #fecaca" : "1px solid #fde68a";
+
+    const lines = conflicts.map(c => {
+      const b = c.booking;
+      const reason = c.type === "overlap"
+        ? "【同時段重疊】"
+        : `【間隔不到 1 小時（僅隔 ${c.gap} 分鐘）】`;
+      return `<div>${reason} ${escapeHtml(b.slot)}｜客戶：${escapeHtml(b.customer)}｜業務：${escapeHtml(b.consultant)}</div>`;
+    }).join("");
+
+    alertEl.innerHTML = `<div style="margin-bottom:4px;">⚠️ 注意：${escapeHtml(model)} 在 ${escapeHtml(date)} 已有相近或衝突的預約：</div>${lines}`;
+  }
+
   async function submitBooking(e) {
     e.preventDefault();
-    const payload = {
-      model: document.getElementById("b-model").value,
-      date: document.getElementById("b-date").value,
-      slot: document.getElementById("b-slot").value,
-      customer: document.getElementById("b-customer").value.trim(),
-      consultant: document.getElementById("b-advisor").value
-    };
+    const model = document.getElementById("b-model").value;
+    const date = document.getElementById("b-date").value;
+    const slot = document.getElementById("b-slot").value;
+    const customer = document.getElementById("b-customer").value.trim();
+    const consultant = document.getElementById("b-advisor").value;
+
+    const conflicts = findBookingConflicts(model, date, slot);
+    if (conflicts.length > 0) {
+      const msgLines = conflicts.map(c => {
+        const b = c.booking;
+        const reason = c.type === "overlap" ? "同時段重疊" : `間隔僅 ${c.gap} 分鐘`;
+        return `- ${b.slot}（${reason}）：${b.customer} / 業務：${b.consultant}`;
+      }).join("\n");
+
+      const ok = confirm(
+        `⚠️ 提醒：${model} 在 ${date} 已有以下預約衝突或間隔不到 1 小時：\n\n${msgLines}\n\n是否仍要繼續建立這筆預約？`
+      );
+      if (!ok) return;
+    }
+
+    const payload = { model, date, slot, customer, consultant };
     state.bookings.push(payload);
     saveLocal();
     renderBookings();
     document.getElementById("b-customer").value = "";
+    checkBookingConflictUI();
     showToast("預約已建立！可點擊「加入 Google 日曆」同步提醒");
     await postToCloud("addBooking", payload);
   }
@@ -1197,11 +1291,15 @@
     renderBookings();
     renderAdmin();
     prefillStartKm();
+    checkBookingConflictUI();
   }
 
   // 初始化
   document.getElementById("f-date").value = todayStr();
   document.getElementById("b-date").value = todayStr();
+  document.getElementById("b-model").addEventListener("change", checkBookingConflictUI);
+  document.getElementById("b-date").addEventListener("change", checkBookingConflictUI);
+  document.getElementById("b-slot").addEventListener("change", checkBookingConflictUI);
   renderAll();
   loadFromCloud();
 </script>
