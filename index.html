@@ -102,6 +102,15 @@
       flex-wrap: wrap; gap: 8px;
     }
 
+    .filter-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px;
+      padding: 10px 12px; margin-bottom: 12px; font-size: 13px;
+    }
+    .filter-bar input[type="date"] {
+      padding: 6px 8px; font-size: 13px;
+    }
+
     .mode-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .mode-btn {
       padding: 7px 14px; border-radius: 6px; border: 1px solid var(--border);
@@ -220,7 +229,7 @@
 
     @media print {
       @page { size: A4 landscape; margin: 5mm 6mm; }
-      header, nav.tabs, .model-bar, .status-grid, .no-print, .pagination { display: none !important; }
+      header, nav.tabs, .model-bar, .status-grid, .no-print, .pagination, .filter-bar { display: none !important; }
       body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
       main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
       .panel { display: none !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
@@ -328,7 +337,7 @@
     </form>
   </section>
 
-  <!-- 分頁2：原版 PDF 格式 15筆登記表 -->
+  <!-- 分頁2：原版 PDF 格式 15筆登記表（支援日期區間篩選與列印） -->
   <section id="panel-sheet" class="panel">
     <div class="section-title no-print">
       <span>SUZUKI 試乘車管理登記表（每 15 筆一頁｜原版 PDF 列印格式）</span>
@@ -336,6 +345,17 @@
         <button class="btn-secondary" onclick="exportCSV()">匯出 CSV</button>
         <button class="btn-primary" onclick="window.print()">列印 A4 橫式</button>
       </div>
+    </div>
+
+    <div class="filter-bar no-print">
+      <strong>日期區間篩選：</strong>
+      <label for="filterStart" style="font-weight:normal;">開始</label>
+      <input id="filterStart" type="date" onchange="applySheetFilter()" />
+      <span>～</span>
+      <label for="filterEnd" style="font-weight:normal;">結束</label>
+      <input id="filterEnd" type="date" onchange="applySheetFilter()" />
+      <button type="button" class="btn-secondary" style="padding:5px 10px;" onclick="clearSheetFilter()">清除篩選</button>
+      <span id="filterSummary" style="color:#003399; font-weight:600; margin-left:auto;"></span>
     </div>
 
     <div class="table-wrap">
@@ -740,6 +760,30 @@
   }
 
   function getRecordsForModel(model) { return state.records.filter(r => r.model === model); }
+
+  function getFilteredRecordsForModel(model) {
+    const start = document.getElementById("filterStart")?.value || "";
+    const end = document.getElementById("filterEnd")?.value || "";
+    return getRecordsForModel(model).filter(r => {
+      const d = formatDate(r.date);
+      if (start && (!d || d < start)) return false;
+      if (end && (!d || d > end)) return false;
+      return true;
+    });
+  }
+
+  function applySheetFilter() {
+    state.currentPage = 1;
+    renderSheet();
+  }
+
+  function clearSheetFilter() {
+    document.getElementById("filterStart").value = "";
+    document.getElementById("filterEnd").value = "";
+    state.currentPage = 1;
+    renderSheet();
+  }
+
   function getLatestRecord(model) { const list = getRecordsForModel(model); return list.length > 0 ? list[list.length - 1] : null; }
 
   function getEffectiveStatus(model) {
@@ -808,7 +852,17 @@
 
   function renderSheet() {
     const car = state.cars.find(c => c.model === state.currentModel);
-    const list = getRecordsForModel(state.currentModel);
+    const allCount = getRecordsForModel(state.currentModel).length;
+    const list = getFilteredRecordsForModel(state.currentModel);
+    const startVal = document.getElementById("filterStart")?.value || "";
+    const endVal = document.getElementById("filterEnd")?.value || "";
+    const summaryEl = document.getElementById("filterSummary");
+    if (summaryEl) {
+      summaryEl.textContent = (startVal || endVal)
+        ? `已篩選：共 ${list.length} 筆（總計 ${allCount} 筆）`
+        : `顯示全部：共 ${list.length} 筆`;
+    }
+
     const perPage = 15;
     const totalPages = Math.max(1, Math.ceil(list.length / perPage));
     if (state.currentPage > totalPages) state.currentPage = totalPages;
@@ -858,7 +912,7 @@
   }
 
   function changePage(delta) {
-    const totalPages = Math.max(1, Math.ceil(getRecordsForModel(state.currentModel).length / 15));
+    const totalPages = Math.max(1, Math.ceil(getFilteredRecordsForModel(state.currentModel).length / 15));
     state.currentPage = Math.min(totalPages, Math.max(1, state.currentPage + delta));
     renderSheet();
   }
@@ -1172,7 +1226,10 @@
   }
 
   function exportCSV() {
-    const list = getRecordsForModel(state.currentModel);
+    const list = getFilteredRecordsForModel(state.currentModel);
+    const startVal = document.getElementById("filterStart")?.value || "";
+    const endVal = document.getElementById("filterEnd")?.value || "";
+    const rangeTag = (startVal || endVal) ? `_${startVal || "start"}_${endVal || "end"}` : `_${todayStr()}`;
     const headers = ["序號","車型","模式","銷售顧問","客戶姓名","同意書相符","DMS單號","日期","開始時間","開始里程","結束時間","結束里程","e-Tag","外觀","內裝","加油日期","加油金額","據點長簽核","異處說明"];
     const rows = list.map((r, i) => [
       i + 1, r.model, r.mode || "", r.consultant || "", r.customer || "",
@@ -1188,7 +1245,7 @@
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `SUZUKI_試乘表_${state.currentModel}_${todayStr()}.csv`;
+    a.download = `SUZUKI_試乘表_${state.currentModel}${rangeTag}.csv`;
     a.click();
   }
 
