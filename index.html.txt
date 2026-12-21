@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUZUKI 順利通汽車 — 電子試乘車管理與預約系統</title>
+  <style>
+    :root {
+      --primary: #003399;
+      --primary-dark: #002266;
+      --accent: #E60012;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --success: #059669;
+      --warning: #d97706;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+      font-size: 14px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .sync-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      background: rgba(255,255,255,0.12);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+    .sync-dot.loading { background: #fbbf24; }
+    .sync-dot.error { background: #ef4444; }
+    .btn-sync {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sync:hover { background: #e5e7eb; }
+
+    nav.tabs {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 12px;
+    }
+    nav.tabs button {
+      background: none;
+      border: none;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+    }
+    nav.tabs button.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    main {
+      max-width: 1280px;
+      margin: 16px auto;
+      padding: 0 16px 40px;
+    }
+
+    .model-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .model-chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .model-chip:hover { border-color: var(--primary); }
+    .model-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 12px 14px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .stat-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      word-break: break-all;
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border-radius: 10px;
+      padding: 18px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .panel.active { display: block; }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 16px;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .mode-btn {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+    }
+    input, select, textarea {
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(0,51,153,0.12);
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--warning);
+      margin-top: 2px;
+    }
+
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      padding: 8px 10px;
+      background: #f9fafb;
+      border-radius: 6px;
+      border: 1px solid #e5e7eb;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .check-item input { width: 16px; height: 16px; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-success {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #111827;
+      border-radius: 4px;
+      background: #fff;
+    }
+    table.sheet {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+      font-size: 12px;
+    }
+    table.sheet th, table.sheet td {
+      border: 1px solid #374151;
+      padding: 5px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    table.sheet thead th {
+      background: #eef2ff;
+      font-weight: 700;
+      color: #111827;
+    }
+    .sheet-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .sheet-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #374151;
+      border: 1px solid #374151;
+      padding: 8px 10px;
+      background: #fafafa;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .admin-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 14px;
+      background: #f9fafb;
+    }
+    .list-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .list-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 8px;
+      font-size: 13px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111827;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; }
+
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      header, nav.tabs, .model-bar, .status-grid, .no-print, .pagination { display: none !important; }
+      body { background: #fff; }
+      main { margin: 0; padding: 0; max-width: none; }
+      .panel { display: none !important; border: none; box-shadow: none; padding: 0; }
+      #panel-sheet { display: block !important; }
+      .table-wrap { overflow: visible; border: none; }
+      table.sheet { min-width: 0; font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">SUZUKI</span>
+    <h1>順利通汽車｜電子試乘車管理與預約系統</h1>
+  </div>
+  <div class="sync-bar">
+    <span id="syncDot" class="sync-dot"></span>
+    <span id="syncText">準備連線雲端...</span>
+    <button class="btn-sync" onclick="loadFromCloud()">立即同步</button>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="active" data-tab="form" onclick="switchTab('form')">填寫試乘表</button>
+  <button data-tab="sheet" onclick="switchTab('sheet')">15筆登記表檢視 / 列印</button>
+  <button data-tab="booking" onclick="switchTab('booking')">預約試乘 / Google提醒</button>
+  <button data-tab="admin" onclick="switchTab('admin')">後台管理</button>
+</nav>
+
+<main>
+  <!-- 車型切換列 -->
+  <div id="modelBar" class="model-bar"></div>
+
+  <!-- 車輛即時交接狀態看板 -->
+  <div class="status-grid">
+    <div class="stat-card">
+      <div class="stat-label">目前車型</div>
+      <div id="stModel" class="stat-value">-</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">車牌號碼</div>
+      <div id="stPlate" class="stat-value">-</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">最後填入日期</div>
+      <div id="stDate" class="stat-value">尚無紀錄</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">上一手試乘業務</div>
+      <div id="stAdvisor" class="stat-value">-</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">試乘結束時間</div>
+      <div id="stEndTime" class="stat-value">-</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">試乘結束里程</div>
+      <div id="stEndKm" class="stat-value">-</div>
+    </div>
+  </div>
+
+  <!-- 分頁1：填寫試乘表 -->
+  <section id="panel-form" class="panel active">
+    <div class="section-title">
+      <span>新增試乘／公務／加油紀錄</span>
+    </div>
+
+    <div class="mode-switch">
+      <button type="button" class="mode-btn active" data-mode="試乘" onclick="setMode('試乘')">一般試乘</button>
+      <button type="button" class="mode-btn" data-mode="公務" onclick="setMode('公務')">公務使用</button>
+      <button type="button" class="mode-btn" data-mode="加油" onclick="setMode('加油')">補充油量</button>
+    </div>
+
+    <form id="recordForm" onsubmit="submitRecord(event)">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="f-advisor">銷售顧問（負責業務）</label>
+          <select id="f-advisor" required></select>
+        </div>
+        <div class="form-group">
+          <label id="lbl-customer" for="f-customer">客戶姓名</label>
+          <input id="f-customer" type="text" required placeholder="請輸入客戶姓名" />
+          <div id="hint-customer" class="hint"></div>
+        </div>
+        <div class="form-group">
+          <label id="lbl-dms" for="f-dms">DMS 試車單號</label>
+          <input id="f-dms" type="text" placeholder="選填或輸入單號" />
+          <div id="hint-dms" class="hint"></div>
+        </div>
+        <div class="form-group">
+          <label for="f-date">日期</label>
+          <input id="f-date" type="date" required />
+        </div>
+        <div class="form-group">
+          <label for="f-startTime">開始時間</label>
+          <input id="f-startTime" type="time" required />
+        </div>
+        <div class="form-group">
+          <label for="f-startKm">開始里程 (KM)</label>
+          <input id="f-startKm" type="number" min="0" required placeholder="自動帶入上次結束里程" />
+        </div>
+        <div class="form-group">
+          <label for="f-endTime">結束時間</label>
+          <input id="f-endTime" type="time" required />
+        </div>
+        <div class="form-group">
+          <label for="f-endKm">結束里程 (KM)</label>
+          <input id="f-endKm" type="number" min="0" required placeholder="請輸入歸還里程" />
+        </div>
+        <div class="form-group">
+          <label for="f-fuelDate">加油日期（選填）</label>
+          <input id="f-fuelDate" type="date" />
+        </div>
+        <div class="form-group">
+          <label for="f-fuelAmount">加油金額（元，選填）</label>
+          <input id="f-fuelAmount" type="number" min="0" placeholder="例如：1000" />
+        </div>
+        <div class="form-group">
+          <label for="f-managerSign">據點長簽核（選填）</label>
+          <input id="f-managerSign" type="text" placeholder="簽核姓名" />
+        </div>
+        <div class="form-group full">
+          <label>試乘車點檢</label>
+          <div class="check-row">
+            <label class="check-item"><input id="f-consent" type="checkbox" checked /> 試駕同意書填寫相符</label>
+            <label class="check-item"><input id="f-etag" type="checkbox" checked /> e-Tag 正常</label>
+            <label class="check-item"><input id="f-exterior" type="checkbox" checked /> 外觀正常</label>
+            <label class="check-item"><input id="f-interior" type="checkbox" checked /> 內裝正常</label>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label for="f-note">試乘車點檢異處說明 / 處理（選填）</label>
+          <textarea id="f-note" rows="2" placeholder="若有外觀刮傷、異常狀況請在此說明"></textarea>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="submit" class="btn-primary">送出並同步雲端</button>
+        <button type="button" class="btn-secondary" onclick="resetRecordForm()">清空重填</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 分頁2：15筆登記表 -->
+  <section id="panel-sheet" class="panel">
+    <div class="section-title no-print">
+      <span>SUZUKI 試乘車管理登記表（每 15 筆一頁）</span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-secondary" onclick="exportCSV()">匯出 CSV</button>
+        <button class="btn-primary" onclick="window.print()">列印 A4 橫式</button>
+      </div>
+    </div>
+
+    <div class="sheet-header-bar">
+      <span>經銷商：順利通汽車</span>
+      <span id="sheetModelTitle">車型：-</span>
+      <span id="sheetPlateTitle">車號：-</span>
+      <span id="sheetPageInfo">第 1 / 1 頁</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="sheet">
+        <thead>
+          <tr>
+            <th rowspan="2" style="width:36px;">序號</th>
+            <th rowspan="2" style="width:72px;">銷售顧問</th>
+            <th rowspan="2" style="width:110px;">客戶姓名<br><small>(起訖/加油)</small></th>
+            <th rowspan="2" style="width:52px;">同意書<br>相符</th>
+            <th rowspan="2" style="width:92px;">DMS試車單號<br><small>(項目/發票)</small></th>
+            <th rowspan="2" style="width:66px;">日期</th>
+            <th colspan="2">試乘開始</th>
+            <th colspan="2">試乘結束</th>
+            <th colspan="3">試乘車點檢</th>
+            <th colspan="2">加油紀錄</th>
+            <th rowspan="2" style="width:64px;">據點長<br>簽核</th>
+          </tr>
+          <tr>
+            <th style="width:48px;">時間</th>
+            <th style="width:60px;">里程</th>
+            <th style="width:48px;">時間</th>
+            <th style="width:60px;">里程</th>
+            <th style="width:42px;">e-Tag</th>
+            <th style="width:42px;">外觀</th>
+            <th style="width:42px;">內裝</th>
+            <th style="width:58px;">日期</th>
+            <th style="width:52px;">金額</th>
+          </tr>
+        </thead>
+        <tbody id="sheetBody"></tbody>
+      </table>
+    </div>
+
+    <div class="sheet-note">
+      <strong>備註：</strong><br>
+      1. 使用試乘車執行公務，請於「客戶姓名」欄位填寫「起／訖」地點；請於「DMS試車單號」填寫「執行項目」。<br>
+      2. 補充油量時，請於「客戶姓名」欄位填寫「加油」；請於「DMS試車單號」填寫「發票號碼」。<br>
+      <div id="sheetNotesList" style="margin-top:4px;"><strong>試乘車點檢異處說明／處理：</strong>無</div>
+    </div>
+
+    <div class="pagination no-print">
+      <button class="btn-secondary" onclick="changePage(-1)">上一頁</button>
+      <span id="pageText" style="font-size:13px; font-weight:600;">第 1 / 1 頁</span>
+      <button class="btn-secondary" onclick="changePage(1)">下一頁</button>
+    </div>
+  </section>
+
+  <!-- 分頁3：預約試乘 -->
+  <section id="panel-booking" class="panel">
+    <div class="section-title">
+      <span>預約試乘與 Google 日曆提醒</span>
+    </div>
+
+    <form id="bookingForm" onsubmit="submitBooking(event)" style="margin-bottom: 20px;">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="b-model">預約車型</label>
+          <select id="b-model" required></select>
+        </div>
+        <div class="form-group">
+          <label for="b-date">預約日期</label>
+          <input id="b-date" type="date" required />
+        </div>
+        <div class="form-group">
+          <label for="b-slot">預約時段</label>
+          <select id="b-slot" required>
+            <option value="09:00-10:00">09:00 - 10:00</option>
+            <option value="10:00-11:00">10:00 - 11:00</option>
+            <option value="11:00-12:00">11:00 - 12:00</option>
+            <option value="13:00-14:00">13:00 - 14:00</option>
+            <option value="14:00-15:00">14:00 - 15:00</option>
+            <option value="15:00-16:00">15:00 - 16:00</option>
+            <option value="16:00-17:00">16:00 - 17:00</option>
+            <option value="17:00-18:00">17:00 - 18:00</option>
+            <option value="18:00-19:00">18:00 - 19:00</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="b-customer">試乘客戶名稱</label>
+          <input id="b-customer" type="text" required placeholder="請輸入客戶姓名" />
+        </div>
+        <div class="form-group">
+          <label for="b-advisor">負責業務</label>
+          <select id="b-advisor" required></select>
+        </div>
+      </div>
+      <div style="margin-top: 14px;">
+        <button type="submit" class="btn-primary">建立預約並產生 Google 提醒</button>
+      </div>
+    </form>
+
+    <div class="section-title">
+      <span>預約試乘清單</span>
+    </div>
+    <div class="table-wrap" style="border-color:#e5e7eb;">
+      <table class="sheet" style="min-width: 680px;">
+        <thead>
+          <tr>
+            <th>車型</th>
+            <th>日期</th>
+            <th>時段</th>
+            <th>客戶名稱</th>
+            <th>負責業務</th>
+            <th>Google 日曆提醒</th>
+          </tr>
+        </thead>
+        <tbody id="bookingBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 分頁4：後台管理 -->
+  <section id="panel-admin" class="panel">
+    <div class="section-title">
+      <span>後台管理（車型與業務名單）</span>
+    </div>
+    <div class="admin-grid">
+      <div class="admin-card">
+        <h3 style="margin:0 0 10px; font-size:15px;">車型與車牌管理</h3>
+        <div id="adminCarsList"></div>
+        <div class="list-row" style="margin-top:12px;">
+          <input id="newCarModel" type="text" placeholder="新車型名稱" />
+          <input id="newCarPlate" type="text" placeholder="車牌號碼" />
+          <button class="btn-primary" style="padding:6px 12px;" onclick="addCar()">新增</button>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h3 style="margin:0 0 10px; font-size:15px;">銷售顧問名單管理</h3>
+        <div id="adminAdvisorsList"></div>
+        <div class="list-row" style="margin-top:12px;">
+          <input id="newAdvisorName" type="text" placeholder="輸入新業務姓名" />
+          <button class="btn-primary" style="padding:6px 12px;" onclick="addAdvisor()">新增</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  const GAS_URL = "https://script.google.com/macros/s/AKfycbw1ucz3vBS0CQWdZ4d8Kh2HiockF0Qb8ZIYf8oz-uvzI9pVh1q9GYLpcSFmeuhW1zIs/exec";
+
+  const DEFAULT_CARS = [
+    { model: "Swift", plate: "ABC-1234" },
+    { model: "Carry", plate: "DEF-5678" },
+    { model: "Vitara ALLGRIP", plate: "GHI-9012" },
+    { model: "eVITARA 2WD", plate: "EVC-0001" },
+    { model: "eVITARA 4WD", plate: "EVC-0002" },
+    { model: "S-Cross", plate: "JKL-3456" },
+    { model: "Jimny", plate: "MNO-7890" }
+  ];
+
+  const DEFAULT_ADVISORS = ["劉江偉", "蔡威德", "陳冠伶", "陳媺媐", "黃振瑞", "黃煒森", "洪瑞明"];
+
+  let state = {
+    cars: JSON.parse(localStorage.getItem("suzuki_cars")) || DEFAULT_CARS,
+    advisors: JSON.parse(localStorage.getItem("suzuki_advisors")) || DEFAULT_ADVISORS,
+    records: JSON.parse(localStorage.getItem("suzuki_records")) || [],
+    bookings: JSON.parse(localStorage.getItem("suzuki_bookings")) || [],
+    currentModel: "",
+    currentMode: "試乘",
+    currentPage: 1
+  };
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  function setSyncStatus(status, text) {
+    const dot = document.getElementById("syncDot");
+    dot.className = "sync-dot" + (status ? " " + status : "");
+    document.getElementById("syncText").textContent = text;
+  }
+
+  function saveLocal() {
+    localStorage.setItem("suzuki_cars", JSON.stringify(state.cars));
+    localStorage.setItem("suzuki_advisors", JSON.stringify(state.advisors));
+    localStorage.setItem("suzuki_records", JSON.stringify(state.records));
+    localStorage.setItem("suzuki_bookings", JSON.stringify(state.bookings));
+  }
+
+  async function loadFromCloud() {
+    setSyncStatus("loading", "同步雲端中...");
+    try {
+      const res = await fetch(GAS_URL);
+      const data = await res.json();
+      if (data.status === "ok") {
+        if (Array.isArray(data.cars) && data.cars.length > 0) state.cars = data.cars;
+        if (Array.isArray(data.advisors) && data.advisors.length > 0) state.advisors = data.advisors;
+        if (Array.isArray(data.records)) state.records = data.records;
+        if (Array.isArray(data.bookings)) state.bookings = data.bookings;
+        if (!state.currentModel || !state.cars.some(c => c.model === state.currentModel)) {
+          state.currentModel = state.cars[0]?.model || "";
+        }
+        saveLocal();
+        renderAll();
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        setSyncStatus("", `已同步 ${hh}:${mm}`);
+      } else {
+        setSyncStatus("error", "同步回應異常");
+      }
+    } catch (err) {
+      console.error("雲端同步失敗:", err);
+      setSyncStatus("error", "離線模式（讀取本地資料）");
+      renderAll();
+    }
+  }
+
+  async function postToCloud(action, payload) {
+    setSyncStatus("loading", "寫入雲端中...");
+    try {
+      await fetch(GAS_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action, payload })
+      });
+      await loadFromCloud();
+    } catch (err) {
+      console.error("寫入雲端失敗:", err);
+      setSyncStatus("error", "雲端寫入失敗，已暫存本地");
+      showToast("已暫存於本地，請稍後再同步");
+    }
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll("nav.tabs button").forEach(b => {
+      b.classList.toggle("active", b.dataset.tab === tab);
+    });
+    document.querySelectorAll(".panel").forEach(p => {
+      p.classList.toggle("active", p.id === "panel-" + tab);
+    });
+    if (tab === "booking") populateAdvisorSelects();
+    if (tab === "admin") renderAdmin();
+  }
+
+  function selectModel(model) {
+    state.currentModel = model;
+    state.currentPage = 1;
+    renderModelBar();
+    renderStatus();
+    renderSheet();
+    prefillStartKm();
+    const bModel = document.getElementById("b-model");
+    if (bModel) bModel.value = model;
+  }
+
+  function setMode(mode) {
+    state.currentMode = mode;
+    document.querySelectorAll(".mode-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.mode === mode);
+    });
+    const custInput = document.getElementById("f-customer");
+    const custHint = document.getElementById("hint-customer");
+    const dmsHint = document.getElementById("hint-dms");
+    if (mode === "公務") {
+      custInput.value = "";
+      custInput.placeholder = "請填寫起／訖地點";
+      custHint.textContent = "公務模式：請於此欄填寫「起／訖」地點";
+      dmsHint.textContent = "公務模式：請於此欄填寫「執行項目」";
+    } else if (mode === "加油") {
+      custInput.value = "加油";
+      custHint.textContent = "加油模式：已自動填入「加油」";
+      dmsHint.textContent = "加油模式：請於此欄填寫「發票號碼」";
+    } else {
+      if (custInput.value === "加油") custInput.value = "";
+      custInput.placeholder = "請輸入客戶姓名";
+      custHint.textContent = "";
+      dmsHint.textContent = "";
+    }
+  }
+
+  function getRecordsForModel(model) {
+    return state.records.filter(r => r.model === model);
+  }
+
+  function getLatestRecord(model) {
+    const list = getRecordsForModel(model);
+    return list.length > 0 ? list[list.length - 1] : null;
+  }
+
+  function prefillStartKm() {
+    const latest = getLatestRecord(state.currentModel);
+    const startKmInput = document.getElementById("f-startKm");
+    if (latest && latest.endKm !== undefined && latest.endKm !== "") {
+      startKmInput.value = latest.endKm;
+    } else {
+      startKmInput.value = "";
+    }
+  }
+
+  function renderModelBar() {
+    const bar = document.getElementById("modelBar");
+    bar.innerHTML = state.cars.map(c => `
+      <button type="button" class="model-chip ${c.model === state.currentModel ? "active" : ""}"
+        onclick="selectModel('${escapeAttr(c.model)}')">
+        ${escapeHtml(c.model)}
+      </button>
+    `).join("");
+
+    const bModel = document.getElementById("b-model");
+    if (bModel) {
+      bModel.innerHTML = state.cars.map(c =>
+        `<option value="${escapeAttr(c.model)}" ${c.model === state.currentModel ? "selected" : ""}>${escapeHtml(c.model)} (${escapeHtml(c.plate)})</option>`
+      ).join("");
+    }
+  }
+
+  function renderStatus() {
+    const car = state.cars.find(c => c.model === state.currentModel);
+    const latest = getLatestRecord(state.currentModel);
+    document.getElementById("stModel").textContent = car ? car.model : "-";
+    document.getElementById("stPlate").textContent = car ? car.plate : "-";
+    document.getElementById("stDate").textContent = latest ? formatDate(latest.date) : "尚無紀錄";
+    document.getElementById("stAdvisor").textContent = latest ? (latest.consultant || "-") : "-";
+    document.getElementById("stEndTime").textContent = latest ? formatTime(latest.endTime) : "-";
+    document.getElementById("stEndKm").textContent = latest && latest.endKm !== "" ? `${latest.endKm} KM` : "-";
+  }
+
+  function populateAdvisorSelects() {
+    const options = state.advisors.map(name =>
+      `<option value="${escapeAttr(name)}">${escapeHtml(name)}</option>`
+    ).join("");
+    const fSel = document.getElementById("f-advisor");
+    const bSel = document.getElementById("b-advisor");
+    const prevF = fSel.value;
+    const prevB = bSel.value;
+    fSel.innerHTML = options || `<option value="">請先至後台新增業務</option>`;
+    bSel.innerHTML = options || `<option value="">請先至後台新增業務</option>`;
+    if (state.advisors.includes(prevF)) fSel.value = prevF;
+    if (state.advisors.includes(prevB)) bSel.value = prevB;
+  }
+
+  function renderSheet() {
+    const car = state.cars.find(c => c.model === state.currentModel);
+    const list = getRecordsForModel(state.currentModel);
+    const perPage = 15;
+    const totalPages = Math.max(1, Math.ceil(list.length / perPage));
+    if (state.currentPage > totalPages) state.currentPage = totalPages;
+
+    const start = (state.currentPage - 1) * perPage;
+    const pageRows = list.slice(start, start + perPage);
+
+    document.getElementById("sheetModelTitle").textContent = `車型：${car ? car.model : "-"}`;
+    document.getElementById("sheetPlateTitle").textContent = `車號：${car ? car.plate : "-"}`;
+    document.getElementById("sheetPageInfo").textContent = `第 ${state.currentPage} / ${totalPages} 頁`;
+    document.getElementById("pageText").textContent = `第 ${state.currentPage} / ${totalPages} 頁`;
+
+    const tbody = document.getElementById("sheetBody");
+    let html = "";
+    const notes = [];
+    for (let i = 0; i < perPage; i++) {
+      const idx = start + i + 1;
+      const r = pageRows[i];
+      if (r) {
+        if (r.note) notes.push(`#${idx} ${r.note}`);
+        html += `<tr>
+          <td>${idx}</td>
+          <td>${escapeHtml(r.consultant || "")}</td>
+          <td>${escapeHtml(r.customer || "")}</td>
+          <td>${r.consent === true || r.consent === "是" ? "☑是" : "□"}</td>
+          <td>${escapeHtml(r.dms || "")}</td>
+          <td>${escapeHtml(formatDate(r.date))}</td>
+          <td>${escapeHtml(formatTime(r.startTime))}</td>
+          <td>${r.startKm !== "" ? escapeHtml(r.startKm) + " KM" : ""}</td>
+          <td>${escapeHtml(formatTime(r.endTime))}</td>
+          <td>${r.endKm !== "" ? escapeHtml(r.endKm) + " KM" : ""}</td>
+          <td>${r.etag === true || r.etag === "正常" ? "☑" : "異"}</td>
+          <td>${r.exterior === true || r.exterior === "正常" ? "☑" : "異"}</td>
+          <td>${r.interior === true || r.interior === "正常" ? "☑" : "異"}</td>
+          <td>${escapeHtml(formatDate(r.fuelDate))}</td>
+          <td>${r.fuelAmount ? escapeHtml(r.fuelAmount) + " 元" : ""}</td>
+          <td>${escapeHtml(r.managerSign || "")}</td>
+        </tr>`;
+      } else {
+        html += `<tr>
+          <td>${idx}</td><td></td><td></td><td>□是</td><td></td><td></td>
+          <td>:</td><td></td><td>:</td><td></td>
+          <td>□</td><td>□</td><td>□</td><td></td><td>元</td><td></td>
+        </tr>`;
+      }
+    }
+    tbody.innerHTML = html;
+    document.getElementById("sheetNotesList").innerHTML =
+      `<strong>試乘車點檢異處說明／處理：</strong>${notes.length ? escapeHtml(notes.join("； ")) : "無"}`;
+  }
+
+  function changePage(delta) {
+    const list = getRecordsForModel(state.currentModel);
+    const totalPages = Math.max(1, Math.ceil(list.length / 15));
+    state.currentPage = Math.min(totalPages, Math.max(1, state.currentPage + delta));
+    renderSheet();
+  }
+
+  async function submitRecord(e) {
+    e.preventDefault();
+    const startKm = Number(document.getElementById("f-startKm").value);
+    const endKm = Number(document.getElementById("f-endKm").value);
+    if (endKm < startKm) {
+      alert("結束里程不能小於開始里程！");
+      return;
+    }
+
+    const payload = {
+      model: state.currentModel,
+      mode: state.currentMode,
+      consultant: document.getElementById("f-advisor").value,
+      customer: document.getElementById("f-customer").value.trim(),
+      consent: document.getElementById("f-consent").checked,
+      dms: document.getElementById("f-dms").value.trim(),
+      date: document.getElementById("f-date").value,
+      startTime: document.getElementById("f-startTime").value,
+      startKm: startKm,
+      endTime: document.getElementById("f-endTime").value,
+      endKm: endKm,
+      etag: document.getElementById("f-etag").checked,
+      exterior: document.getElementById("f-exterior").checked,
+      interior: document.getElementById("f-interior").checked,
+      fuelDate: document.getElementById("f-fuelDate").value,
+      fuelAmount: document.getElementById("f-fuelAmount").value,
+      managerSign: document.getElementById("f-managerSign").value.trim(),
+      note: document.getElementById("f-note").value.trim()
+    };
+
+    state.records.push(payload);
+    saveLocal();
+    renderStatus();
+    renderSheet();
+    showToast("試乘紀錄已送出，正在同步雲端...");
+    resetRecordForm();
+    await postToCloud("addRecord", payload);
+  }
+
+  function resetRecordForm() {
+    document.getElementById("recordForm").reset();
+    document.getElementById("f-date").value = todayStr();
+    setMode("試乘");
+    prefillStartKm();
+  }
+
+  function buildGoogleCalendarUrl(b) {
+    const [startStr, endStr] = (b.slot || "10:00-11:00").split("-");
+    const dateClean = (b.date || "").replace(/-/g, "");
+    const st = startStr.replace(":", "") + "00";
+    const et = endStr.replace(":", "") + "00";
+    const title = encodeURIComponent(`【SUZUKI預約試乘】${b.model} - ${b.customer}`);
+    const details = encodeURIComponent(`車型：${b.model}\n客戶：${b.customer}\n負責業務：${b.consultant}\n時段：${b.slot}`);
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dateClean}T${st}/${dateClean}T${et}&details=${details}`;
+  }
+
+  function renderBookings() {
+    const tbody = document.getElementById("bookingBody");
+    if (state.bookings.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" style="color:#6b7280; padding:16px;">目前尚無預約試乘紀錄</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = [...state.bookings].reverse().map(b => {
+      const gcal = buildGoogleCalendarUrl(b);
+      return `<tr>
+        <td>${escapeHtml(b.model)}</td>
+        <td>${escapeHtml(formatDate(b.date))}</td>
+        <td>${escapeHtml(b.slot)}</td>
+        <td>${escapeHtml(b.customer)}</td>
+        <td>${escapeHtml(b.consultant)}</td>
+        <td><a class="btn-success" href="${gcal}" target="_blank" rel="noopener">加入 Google 日曆</a></td>
+      </tr>`;
+    }).join("");
+  }
+
+  async function submitBooking(e) {
+    e.preventDefault();
+    const payload = {
+      model: document.getElementById("b-model").value,
+      date: document.getElementById("b-date").value,
+      slot: document.getElementById("b-slot").value,
+      customer: document.getElementById("b-customer").value.trim(),
+      consultant: document.getElementById("b-advisor").value
+    };
+    state.bookings.push(payload);
+    saveLocal();
+    renderBookings();
+    document.getElementById("b-customer").value = "";
+    showToast("預約已建立！可點擊「加入 Google 日曆」同步提醒");
+    await postToCloud("addBooking", payload);
+  }
+
+  function renderAdmin() {
+    const carsEl = document.getElementById("adminCarsList");
+    carsEl.innerHTML = state.cars.map((c, idx) => `
+      <div class="list-row">
+        <input type="text" id="car-model-${idx}" value="${escapeAttr(c.model)}" />
+        <input type="text" id="car-plate-${idx}" value="${escapeAttr(c.plate)}" />
+        <button class="btn-success" onclick="saveCar(${idx})">儲存</button>
+        <button class="btn-danger" onclick="deleteCar(${idx})">刪除</button>
+      </div>
+    `).join("");
+
+    const advEl = document.getElementById("adminAdvisorsList");
+    advEl.innerHTML = state.advisors.map((name, idx) => `
+      <div class="list-row">
+        <input type="text" id="adv-name-${idx}" value="${escapeAttr(name)}" />
+        <button class="btn-success" onclick="saveAdvisor(${idx})">儲存</button>
+        <button class="btn-danger" onclick="deleteAdvisor(${idx})">刪除</button>
+      </div>
+    `).join("");
+  }
+
+  async function saveCar(idx) {
+    const model = document.getElementById(`car-model-${idx}`).value.trim();
+    const plate = document.getElementById(`car-plate-${idx}`).value.trim();
+    if (!model) return;
+    state.cars[idx] = { model, plate };
+    saveLocal();
+    renderAll();
+    showToast("已更新車型與車牌");
+    await postToCloud("updatePlate", { model, plate });
+  }
+
+  function addCar() {
+    const model = document.getElementById("newCarModel").value.trim();
+    const plate = document.getElementById("newCarPlate").value.trim();
+    if (!model) return;
+    state.cars.push({ model, plate });
+    document.getElementById("newCarModel").value = "";
+    document.getElementById("newCarPlate").value = "";
+    saveLocal();
+    renderAll();
+    showToast("已新增車型（本地儲存）");
+  }
+
+  function deleteCar(idx) {
+    if (!confirm("確定要刪除此車型？")) return;
+    state.cars.splice(idx, 1);
+    if (!state.cars.some(c => c.model === state.currentModel)) {
+      state.currentModel = state.cars[0]?.model || "";
+    }
+    saveLocal();
+    renderAll();
+  }
+
+  function saveAdvisor(idx) {
+    const name = document.getElementById(`adv-name-${idx}`).value.trim();
+    if (!name) return;
+    state.advisors[idx] = name;
+    saveLocal();
+    populateAdvisorSelects();
+    renderAdmin();
+    showToast("已更新業務姓名");
+  }
+
+  function addAdvisor() {
+    const name = document.getElementById("newAdvisorName").value.trim();
+    if (!name) return;
+    state.advisors.push(name);
+    document.getElementById("newAdvisorName").value = "";
+    saveLocal();
+    populateAdvisorSelects();
+    renderAdmin();
+    showToast("已新增業務");
+  }
+
+  function deleteAdvisor(idx) {
+    if (!confirm("確定要刪除此業務？")) return;
+    state.advisors.splice(idx, 1);
+    saveLocal();
+    populateAdvisorSelects();
+    renderAdmin();
+  }
+
+  function exportCSV() {
+    const list = getRecordsForModel(state.currentModel);
+    const headers = ["序號","車型","模式","銷售顧問","客戶姓名","同意書相符","DMS單號","日期","開始時間","開始里程","結束時間","結束里程","e-Tag","外觀","內裝","加油日期","加油金額","據點長簽核","異處說明"];
+    const rows = list.map((r, i) => [
+      i + 1, r.model, r.mode || "", r.consultant || "", r.customer || "",
+      (r.consent === true || r.consent === "是") ? "是" : "否",
+      r.dms || "", formatDate(r.date), formatTime(r.startTime), r.startKm ?? "",
+      formatTime(r.endTime), r.endKm ?? "",
+      (r.etag === true || r.etag === "正常") ? "正常" : "異常",
+      (r.exterior === true || r.exterior === "正常") ? "正常" : "異常",
+      (r.interior === true || r.interior === "正常") ? "正常" : "異常",
+      formatDate(r.fuelDate), r.fuelAmount || "", r.managerSign || "", r.note || ""
+    ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+    const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `SUZUKI_試乘表_${state.currentModel}_${todayStr()}.csv`;
+    a.click();
+  }
+
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function formatDate(val) {
+    if (!val) return "";
+    const s = String(val);
+    if (s.includes("T")) return s.slice(0, 10);
+    return s;
+  }
+
+  function formatTime(val) {
+    if (!val) return "";
+    const s = String(val);
+    if (s.includes("T")) {
+      const d = new Date(s);
+      if (!isNaN(d)) return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+    return s.slice(0, 5);
+  }
+
+  function escapeHtml(s) {
+    return String(s ?? "").replace(/[&<>"']/g, m => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+  }
+  function escapeAttr(s) { return escapeHtml(s); }
+
+  function renderAll() {
+    if (!state.currentModel && state.cars.length > 0) {
+      state.currentModel = state.cars[0].model;
+    }
+    renderModelBar();
+    renderStatus();
+    populateAdvisorSelects();
+    renderSheet();
+    renderBookings();
+    renderAdmin();
+    prefillStartKm();
+  }
+
+  // 初始化
+  document.getElementById("f-date").value = todayStr();
+  document.getElementById("b-date").value = todayStr();
+  renderAll();
+  loadFromCloud();
+</script>
+</body>
+</html>
