@@ -430,7 +430,7 @@
     </div>
   </section>
 
-  <!-- 分頁3：預約試乘（自訂開始時間 + 試乘時長最長 12 小時） -->
+  <!-- 分頁3：預約試乘（自訂開始時間 + 試乘時長最長 12 小時 + 禁止過去時間 + 歷史清單搜尋） -->
   <section id="panel-booking" class="panel">
     <div class="section-title">
       <span id="bookingFormTitle">預約試乘與 Google 日曆自動邀請</span>
@@ -502,7 +502,19 @@
       </div>
     </form>
 
-    <div class="section-title"><span>預約試乘清單</span></div>
+    <div class="section-title">
+      <span>預約試乘清單</span>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" id="btnBookUpcoming" class="mode-btn active" onclick="setBookingView('upcoming')">有效預約（隱藏過期）</button>
+        <button type="button" id="btnBookHistory" class="mode-btn" onclick="setBookingView('history')">歷史紀錄</button>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <input id="bookSearchKeyword" type="text" placeholder="搜尋客戶姓名 / 車型 / 業務" oninput="renderBookings()" style="flex:1; min-width:160px; padding:6px 8px; font-size:13px;" />
+      <input id="bookSearchDate" type="date" onchange="renderBookings()" style="padding:6px 8px; font-size:13px;" />
+      <button type="button" class="btn-secondary" style="padding:5px 10px;" onclick="clearBookingSearch()">清除搜尋</button>
+    </div>
+
     <div class="table-wrap" style="border:1px solid #e5e7eb;">
       <table class="sheet">
         <thead>
@@ -617,7 +629,8 @@
     currentMode: "試乘",
     currentPage: 1,
     adminUnlocked: false,
-    editingBookingId: null
+    editingBookingId: null,
+    bookingView: "upcoming" // upcoming = 僅顯示未過期, history = 顯示全部歷史紀錄
   };
 
   function getAdminPin() { return localStorage.getItem("suzuki_admin_pin") || DEFAULT_ADMIN_PIN; }
@@ -741,7 +754,7 @@
 
   function setMode(mode) {
     state.currentMode = mode;
-    document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
+    document.querySelectorAll(".mode-btn[data-mode]").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
     const custInput = document.getElementById("f-customer");
     const custHint = document.getElementById("hint-customer");
     const dmsHint = document.getElementById("hint-dms");
@@ -957,24 +970,76 @@
     setMode("試乘"); prefillStartKm();
   }
 
+  function setBookingView(view) {
+    state.bookingView = view;
+    document.getElementById("btnBookUpcoming").classList.toggle("active", view === "upcoming");
+    document.getElementById("btnBookHistory").classList.toggle("active", view === "history");
+    renderBookings();
+  }
+
+  function clearBookingSearch() {
+    document.getElementById("bookSearchKeyword").value = "";
+    document.getElementById("bookSearchDate").value = "";
+    renderBookings();
+  }
+
+  function bookingDateTime(dateStr, timeStr) {
+    const d = formatDate(dateStr);
+    if (!d) return null;
+    const [y, m, day] = d.split("-").map(Number);
+    const [hh, mm] = (timeStr || "00:00").trim().split(":").map(Number);
+    return new Date(y, m - 1, day, hh || 0, mm || 0, 0);
+  }
+
+  function isBookingExpired(b) {
+    const parts = (b.slot || "").split("-");
+    const endStr = parts[1] || parts[0] || "23:59";
+    const endDt = bookingDateTime(b.date, endStr);
+    if (!endDt) return false;
+    return endDt.getTime() < Date.now();
+  }
+
   function renderBookings() {
     const tbody = document.getElementById("bookingBody");
-    if (state.bookings.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="6" style="color:#6b7280; padding:16px;">目前尚無預約試乘紀錄</td></tr>`;
+    const keyword = (document.getElementById("bookSearchKeyword")?.value || "").trim().toLowerCase();
+    const searchDate = document.getElementById("bookSearchDate")?.value || "";
+
+    const filtered = [...state.bookings].reverse().filter(b => {
+      const expired = isBookingExpired(b);
+      if (state.bookingView === "upcoming" && expired) return false;
+      if (searchDate && formatDate(b.date) !== searchDate) return false;
+      if (keyword) {
+        const hay = `${b.model || ""} ${b.customer || ""} ${b.consultant || ""} ${b.slot || ""}`.toLowerCase();
+        if (!hay.includes(keyword)) return false;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      const emptyMsg = state.bookingView === "upcoming"
+        ? "目前沒有尚未過期的預約試乘（可切換「歷史紀錄」查詢過去資料）"
+        : "查無符合條件的歷史預約紀錄";
+      tbody.innerHTML = `<tr><td colspan="6" style="color:#6b7280; padding:16px;">${emptyMsg}</td></tr>`;
       return;
     }
-    tbody.innerHTML = [...state.bookings].reverse().map(b => {
+
+    tbody.innerHTML = filtered.map(b => {
       const id = String(b.id || b.timestamp || "");
-      return `<tr>
+      const expired = isBookingExpired(b);
+      const statusBadge = expired
+        ? `<span style="display:inline-block; margin-left:4px; font-size:11px; color:#6b7280; background:#f3f4f6; padding:1px 5px; border-radius:4px;">已結束</span>`
+        : "";
+      const actionHtml = expired
+        ? `<span style="color:#9ca3af; font-size:12px;">已過期</span>`
+        : `<button type="button" class="btn-warning" onclick="startEditBooking('${escapeAttr(id)}')">修改</button>
+           <button type="button" class="btn-danger" onclick="cancelBooking('${escapeAttr(id)}')">取消預約</button>`;
+      return `<tr style="${expired ? "color:#6b7280; background:#fafafa;" : ""}">
         <td>${escapeHtml(b.model)}</td>
         <td>${escapeHtml(formatDate(b.date))}</td>
-        <td>${escapeHtml(b.slot)}</td>
+        <td>${escapeHtml(b.slot)}${statusBadge}</td>
         <td>${escapeHtml(b.customer)}</td>
         <td>${escapeHtml(b.consultant)}</td>
-        <td style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap; border-left:none;">
-          <button type="button" class="btn-warning" onclick="startEditBooking('${escapeAttr(id)}')">修改</button>
-          <button type="button" class="btn-danger" onclick="cancelBooking('${escapeAttr(id)}')">取消預約</button>
-        </td>
+        <td style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap; border-left:none;">${actionHtml}</td>
       </tr>`;
     }).join("");
   }
@@ -1095,6 +1160,14 @@
     const slot = getSelectedSlot();
     const customer = document.getElementById("b-customer").value.trim();
     const consultant = document.getElementById("b-advisor").value;
+
+    // 禁止預約過去的日期與時間
+    const startTimeStr = slot.split("-")[0];
+    const startDt = bookingDateTime(date, startTimeStr);
+    if (startDt && startDt.getTime() < Date.now()) {
+      alert(`無法預約過去的時間！（所選時間：${date} ${startTimeStr}）\n請重新選擇現在之後的日期與時段。`);
+      return;
+    }
 
     const conflicts = findBookingConflicts(model, date, slot);
     if (conflicts.length > 0) {
@@ -1290,6 +1363,7 @@
 
   document.getElementById("f-date").value = todayStr();
   document.getElementById("b-date").value = todayStr();
+  document.getElementById("b-date").min = todayStr();
   document.getElementById("b-model").addEventListener("change", checkBookingConflictUI);
   document.getElementById("b-date").addEventListener("change", checkBookingConflictUI);
   document.getElementById("b-start").addEventListener("change", checkBookingConflictUI);
