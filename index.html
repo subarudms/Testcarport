@@ -357,6 +357,19 @@
       margin-top: 12px;
     }
 
+    .admin-lock-box {
+      max-width: 360px;
+      margin: 24px auto;
+      text-align: center;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 24px 20px;
+    }
+    .admin-lock-box h3 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+    }
     .admin-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -367,6 +380,27 @@
       border-radius: 8px;
       padding: 14px;
       background: #f9fafb;
+    }
+    .car-edit-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .car-edit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .car-edit-grid label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .car-edit-grid input, .car-edit-grid select {
+      padding: 6px 8px;
+      font-size: 13px;
     }
     .list-row {
       display: flex;
@@ -673,28 +707,54 @@
     </div>
   </section>
 
-  <!-- 分頁4：後台管理 -->
+  <!-- 分頁4：後台管理（密碼鎖定） -->
   <section id="panel-admin" class="panel">
-    <div class="section-title">
-      <span>後台管理（車型與業務名單）</span>
+    <!-- 鎖定畫面 -->
+    <div id="adminLockScreen" class="admin-lock-box">
+      <h3>後台管理已鎖定</h3>
+      <p style="font-size:13px; color:#6b7280; margin:0 0 14px;">請輸入管理員密碼以修改車型狀態與業務名單</p>
+      <form onsubmit="unlockAdmin(event)">
+        <input id="adminPinInput" type="password" inputmode="numeric" placeholder="請輸入密碼（預設 1234）" style="width:100%; margin-bottom:10px; text-align:center; letter-spacing:3px;" required />
+        <button type="submit" class="btn-primary" style="width:100%;">解鎖後台</button>
+      </form>
+      <div id="adminPinError" style="color:#b91c1c; font-size:12px; margin-top:8px;"></div>
     </div>
-    <div class="admin-grid">
-      <div class="admin-card">
-        <h3 style="margin:0 0 10px; font-size:15px;">車型與車牌管理</h3>
-        <div id="adminCarsList"></div>
-        <div class="list-row" style="margin-top:12px;">
-          <input id="newCarModel" type="text" placeholder="新車型名稱" />
-          <input id="newCarPlate" type="text" placeholder="車牌號碼" />
-          <button class="btn-primary" style="padding:6px 12px;" onclick="addCar()">新增</button>
-        </div>
+
+    <!-- 解鎖後的內容 -->
+    <div id="adminContent" style="display:none;">
+      <div class="section-title">
+        <span>後台管理（車型、狀態看板與業務名單）</span>
+        <button class="btn-secondary" onclick="lockAdmin()">鎖定後台</button>
       </div>
 
-      <div class="admin-card">
-        <h3 style="margin:0 0 10px; font-size:15px;">銷售顧問名單管理</h3>
-        <div id="adminAdvisorsList"></div>
-        <div class="list-row" style="margin-top:12px;">
-          <input id="newAdvisorName" type="text" placeholder="輸入新業務姓名" />
-          <button class="btn-primary" style="padding:6px 12px;" onclick="addAdvisor()">新增</button>
+      <div class="admin-grid">
+        <div class="admin-card" style="grid-column: 1 / -1;">
+          <h3 style="margin:0 0 6px; font-size:15px;">車型、車牌與狀態看板修正</h3>
+          <p style="font-size:12px; color:#6b7280; margin:0 0 10px;">修正後點擊「儲存」，前台的 6 格狀態看板與下一筆「開始里程」會立即更新並同步雲端。</p>
+          <div id="adminCarsList"></div>
+          <div class="list-row" style="margin-top:12px;">
+            <input id="newCarModel" type="text" placeholder="新車型名稱" />
+            <input id="newCarPlate" type="text" placeholder="車牌號碼" />
+            <button class="btn-primary" style="padding:6px 12px;" onclick="addCar()">新增車型</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3 style="margin:0 0 10px; font-size:15px;">銷售顧問名單管理</h3>
+          <div id="adminAdvisorsList"></div>
+          <div class="list-row" style="margin-top:12px;">
+            <input id="newAdvisorName" type="text" placeholder="輸入新業務姓名" />
+            <button class="btn-primary" style="padding:6px 12px;" onclick="addAdvisor()">新增</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3 style="margin:0 0 10px; font-size:15px;">修改後台密碼</h3>
+          <div class="list-row">
+            <input id="newAdminPin" type="password" placeholder="輸入新密碼" />
+            <button class="btn-primary" style="padding:6px 12px;" onclick="changeAdminPin()">更新密碼</button>
+          </div>
+          <p style="font-size:12px; color:#6b7280; margin:6px 0 0;">僅儲存在目前裝置瀏覽器中；若需統一密碼，建議直接修改程式碼中的 <code>ADMIN_PIN</code>。</p>
         </div>
       </div>
     </div>
@@ -705,15 +765,16 @@
 
 <script>
   const GAS_URL = "https://script.google.com/macros/s/AKfycbw1ucz3vBS0CQWdZ4d8Kh2HiockF0Qb8ZIYf8oz-uvzI9pVh1q9GYLpcSFmeuhW1zIs/exec";
+  const DEFAULT_ADMIN_PIN = "1234"; // 可在此修改預設後台密碼
 
   const DEFAULT_CARS = [
-    { model: "Swift", plate: "ABC-1234" },
-    { model: "Carry", plate: "DEF-5678" },
-    { model: "Vitara ALLGRIP", plate: "GHI-9012" },
-    { model: "eVITARA 2WD", plate: "EVC-0001" },
-    { model: "eVITARA 4WD", plate: "EVC-0002" },
-    { model: "S-Cross", plate: "JKL-3456" },
-    { model: "Jimny", plate: "MNO-7890" }
+    { model: "Swift", plate: "ABC-1234", lastDate: "", lastAdvisor: "", lastEndTime: "", lastEndKm: "" },
+    { model: "Carry", plate: "DEF-5678", lastDate: "", lastAdvisor: "", lastEndTime: "", lastEndKm: "" },
+    { model: "Vitara ALLGRIP", plate: "GHI-9012", lastDate: "", lastAdvisor: "", lastEndTime: "", lastEndKm: "" },
+    { model: "eVITARA 2WD", plate: "EVC-0001", lastDate: "", lastAdvisor: "", lastEndTime: "", lastEndKm: "" },
+    { model: "eVITARA 4WD", plate: "EVC-0002", lastDate: "", lastAdvisor: "", lastEndTime: "", lastEndKm: "" },
+    { model: "S-Cross", plate: "JKL-3456", lastDate: "", lastAdvisor: "", lastEndTime: "", lastEndKm: "" },
+    { model: "Jimny", plate: "MNO-7890", lastDate: "", lastAdvisor: "", lastEndTime: "", lastEndKm: "" }
   ];
 
   const DEFAULT_ADVISORS = ["劉江偉", "蔡威德", "陳冠伶", "陳媺媐", "黃振瑞", "黃煒森", "洪瑞明"];
@@ -725,8 +786,46 @@
     bookings: JSON.parse(localStorage.getItem("suzuki_bookings")) || [],
     currentModel: "",
     currentMode: "試乘",
-    currentPage: 1
+    currentPage: 1,
+    adminUnlocked: false
   };
+
+  function getAdminPin() {
+    return localStorage.getItem("suzuki_admin_pin") || DEFAULT_ADMIN_PIN;
+  }
+
+  function unlockAdmin(e) {
+    e.preventDefault();
+    const input = document.getElementById("adminPinInput").value.trim();
+    const errEl = document.getElementById("adminPinError");
+    if (input === getAdminPin()) {
+      state.adminUnlocked = true;
+      errEl.textContent = "";
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminLockScreen").style.display = "none";
+      document.getElementById("adminContent").style.display = "block";
+      renderAdmin();
+    } else {
+      errEl.textContent = "密碼錯誤，請重新輸入";
+    }
+  }
+
+  function lockAdmin() {
+    state.adminUnlocked = false;
+    document.getElementById("adminLockScreen").style.display = "block";
+    document.getElementById("adminContent").style.display = "none";
+  }
+
+  function changeAdminPin() {
+    const newPin = document.getElementById("newAdminPin").value.trim();
+    if (!newPin || newPin.length < 4) {
+      alert("請輸入至少 4 碼的新密碼");
+      return;
+    }
+    localStorage.setItem("suzuki_admin_pin", newPin);
+    document.getElementById("newAdminPin").value = "";
+    showToast("後台密碼已更新");
+  }
 
   function showToast(msg) {
     const t = document.getElementById("toast");
@@ -804,7 +903,16 @@
       populateAdvisorSelects();
       checkBookingConflictUI();
     }
-    if (tab === "admin") renderAdmin();
+    if (tab === "admin") {
+      if (state.adminUnlocked) {
+        document.getElementById("adminLockScreen").style.display = "none";
+        document.getElementById("adminContent").style.display = "block";
+        renderAdmin();
+      } else {
+        document.getElementById("adminLockScreen").style.display = "block";
+        document.getElementById("adminContent").style.display = "none";
+      }
+    }
   }
 
   function selectModel(model) {
@@ -855,11 +963,25 @@
     return list.length > 0 ? list[list.length - 1] : null;
   }
 
+  // 取得該車型目前應顯示的交接狀態（後台手動覆寫優先於歷史試乘紀錄）
+  function getEffectiveStatus(model) {
+    const car = state.cars.find(c => c.model === model);
+    const latest = getLatestRecord(model);
+    return {
+      model: car ? car.model : "-",
+      plate: car ? car.plate : "-",
+      date: (car && car.lastDate) ? car.lastDate : (latest ? latest.date : ""),
+      advisor: (car && car.lastAdvisor) ? car.lastAdvisor : (latest ? latest.consultant : ""),
+      endTime: (car && car.lastEndTime) ? car.lastEndTime : (latest ? latest.endTime : ""),
+      endKm: (car && car.lastEndKm !== undefined && car.lastEndKm !== "") ? car.lastEndKm : (latest ? latest.endKm : "")
+    };
+  }
+
   function prefillStartKm() {
-    const latest = getLatestRecord(state.currentModel);
+    const st = getEffectiveStatus(state.currentModel);
     const startKmInput = document.getElementById("f-startKm");
-    if (latest && latest.endKm !== undefined && latest.endKm !== "") {
-      startKmInput.value = latest.endKm;
+    if (st.endKm !== undefined && st.endKm !== "") {
+      startKmInput.value = st.endKm;
     } else {
       startKmInput.value = "";
     }
@@ -883,14 +1005,13 @@
   }
 
   function renderStatus() {
-    const car = state.cars.find(c => c.model === state.currentModel);
-    const latest = getLatestRecord(state.currentModel);
-    document.getElementById("stModel").textContent = car ? car.model : "-";
-    document.getElementById("stPlate").textContent = car ? car.plate : "-";
-    document.getElementById("stDate").textContent = latest ? formatDate(latest.date) : "尚無紀錄";
-    document.getElementById("stAdvisor").textContent = latest ? (latest.consultant || "-") : "-";
-    document.getElementById("stEndTime").textContent = latest ? formatTime(latest.endTime) : "-";
-    document.getElementById("stEndKm").textContent = latest && latest.endKm !== "" ? `${latest.endKm} KM` : "-";
+    const st = getEffectiveStatus(state.currentModel);
+    document.getElementById("stModel").textContent = st.model;
+    document.getElementById("stPlate").textContent = st.plate;
+    document.getElementById("stDate").textContent = st.date ? formatDate(st.date) : "尚無紀錄";
+    document.getElementById("stAdvisor").textContent = st.advisor || "-";
+    document.getElementById("stEndTime").textContent = st.endTime ? formatTime(st.endTime) : "-";
+    document.getElementById("stEndKm").textContent = st.endKm !== "" ? `${st.endKm} KM` : "-";
   }
 
   function populateAdvisorSelects() {
@@ -997,6 +1118,15 @@
       managerSign: document.getElementById("f-managerSign").value.trim(),
       note: document.getElementById("f-note").value.trim()
     };
+
+    // 新增正式紀錄後清空該車的手動狀態覆寫
+    const car = state.cars.find(c => c.model === state.currentModel);
+    if (car) {
+      car.lastDate = "";
+      car.lastAdvisor = "";
+      car.lastEndTime = "";
+      car.lastEndKm = "";
+    }
 
     state.records.push(payload);
     saveLocal();
@@ -1136,14 +1266,46 @@
 
   function renderAdmin() {
     const carsEl = document.getElementById("adminCarsList");
-    carsEl.innerHTML = state.cars.map((c, idx) => `
-      <div class="list-row">
-        <input type="text" id="car-model-${idx}" value="${escapeAttr(c.model)}" />
-        <input type="text" id="car-plate-${idx}" value="${escapeAttr(c.plate)}" />
-        <button class="btn-success" onclick="saveCar(${idx})">儲存</button>
-        <button class="btn-danger" onclick="deleteCar(${idx})">刪除</button>
-      </div>
-    `).join("");
+    carsEl.innerHTML = state.cars.map((c, idx) => {
+      const st = getEffectiveStatus(c.model);
+      const advOptions = `<option value="">-- 未指定 --</option>` + state.advisors.map(a =>
+        `<option value="${escapeAttr(a)}" ${a === st.advisor ? "selected" : ""}>${escapeHtml(a)}</option>`
+      ).join("");
+      return `
+        <div class="car-edit-card">
+          <div class="car-edit-grid">
+            <div>
+              <label>目前車型</label>
+              <input type="text" id="car-model-${idx}" value="${escapeAttr(c.model)}" style="width:100%;" />
+            </div>
+            <div>
+              <label>車牌號碼</label>
+              <input type="text" id="car-plate-${idx}" value="${escapeAttr(c.plate)}" style="width:100%;" />
+            </div>
+            <div>
+              <label>最後填入日期</label>
+              <input type="date" id="car-date-${idx}" value="${escapeAttr(formatDate(st.date))}" style="width:100%;" />
+            </div>
+            <div>
+              <label>上一手試乘業務</label>
+              <select id="car-advisor-${idx}" style="width:100%;">${advOptions}</select>
+            </div>
+            <div>
+              <label>試乘結束時間</label>
+              <input type="time" id="car-time-${idx}" value="${escapeAttr(formatTime(st.endTime))}" style="width:100%;" />
+            </div>
+            <div>
+              <label>試乘結束里程 (KM)</label>
+              <input type="number" id="car-km-${idx}" value="${escapeAttr(st.endKm)}" min="0" placeholder="例如：12345" style="width:100%;" />
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; justify-content:flex-end;">
+            <button class="btn-success" onclick="saveCar(${idx})">儲存此車型與狀態</button>
+            <button class="btn-danger" onclick="deleteCar(${idx})">刪除車型</button>
+          </div>
+        </div>
+      `;
+    }).join("");
 
     const advEl = document.getElementById("adminAdvisorsList");
     advEl.innerHTML = state.advisors.map((name, idx) => `
@@ -1159,20 +1321,25 @@
     const oldModel = state.cars[idx].model;
     const model = document.getElementById(`car-model-${idx}`).value.trim();
     const plate = document.getElementById(`car-plate-${idx}`).value.trim();
+    const lastDate = document.getElementById(`car-date-${idx}`).value;
+    const lastAdvisor = document.getElementById(`car-advisor-${idx}`).value;
+    const lastEndTime = document.getElementById(`car-time-${idx}`).value;
+    const lastEndKm = document.getElementById(`car-km-${idx}`).value.trim();
     if (!model) return;
-    state.cars[idx] = { model, plate };
+
+    state.cars[idx] = { model, plate, lastDate, lastAdvisor, lastEndTime, lastEndKm };
     if (state.currentModel === oldModel) state.currentModel = model;
     saveLocal();
     renderAll();
-    showToast("已更新車型與車牌，正在同步雲端...");
-    await postToCloud("updatePlate", { oldModel, model, plate });
+    showToast("已更新車型與狀態看板，正在同步雲端...");
+    await postToCloud("updatePlate", { oldModel, model, plate, lastDate, lastAdvisor, lastEndTime, lastEndKm });
   }
 
   async function addCar() {
     const model = document.getElementById("newCarModel").value.trim();
     const plate = document.getElementById("newCarPlate").value.trim();
     if (!model) return;
-    state.cars.push({ model, plate });
+    state.cars.push({ model, plate, lastDate: "", lastAdvisor: "", lastEndTime: "", lastEndKm: "" });
     document.getElementById("newCarModel").value = "";
     document.getElementById("newCarPlate").value = "";
     saveLocal();
@@ -1288,7 +1455,7 @@
     populateAdvisorSelects();
     renderSheet();
     renderBookings();
-    renderAdmin();
+    if (state.adminUnlocked) renderAdmin();
     prefillStartKm();
     checkBookingConflictUI();
   }
