@@ -343,19 +343,30 @@
       font-weight: 800;
       letter-spacing: 2px;
       margin-bottom: 6px;
+      min-height: 28px;
+      line-height: 28px;
     }
-    .pdf-logo-left {
+    .pdf-logo-right {
       position: absolute;
-      left: 0;
-      top: 0;
-      font-size: 16px;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pdf-logo-right svg {
+      height: 22px;
+      width: auto;
+      display: block;
+    }
+    .pdf-logo-right .suzuki-word {
+      font-family: Arial, "Helvetica Neue", sans-serif;
+      font-size: 18px;
       font-weight: 900;
       color: #003399;
       letter-spacing: 1px;
-    }
-    .pdf-logo-left span {
-      color: #E60012;
-      margin-right: 4px;
+      line-height: 1;
     }
     .pdf-meta-bar {
       display: flex;
@@ -654,8 +665,13 @@
     <div class="table-wrap">
       <div class="pdf-paper">
         <div class="pdf-top-title">
-          <div class="pdf-logo-left"><span>S</span>SUZUKI</div>
           SUZUKI 試乘車管理登記表
+          <div class="pdf-logo-right">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="SUZUKI">
+              <path fill="#E60012" d="M84.2 19.6L53.1 2.2c-2-.9-4.2-.9-6.2 0L15.8 19.6c-1.8 1-2.5 3.1-1.6 4.9.4.8 1.1 1.5 1.9 1.9l22.7 12.7-22.9 12.8c-1.8 1-2.5 3.2-1.5 5 .4.7 1 1.3 1.7 1.7l30.9 17.3c2 .9 4.2.9 6.2 0l31.1-17.4c1.8-1 2.5-3.1 1.6-4.9-.4-.8-1.1-1.5-1.9-1.9L61.2 38.9l23-12.8c1.8-1 2.5-3.2 1.5-5-.4-.7-1-1.3-1.5-1.5zM50 56.4L34.7 47.8 50 39.2l15.3 8.6L50 56.4z"/>
+            </svg>
+            <span class="suzuki-word">SUZUKI</span>
+          </div>
         </div>
         <div class="pdf-meta-bar">
           <div>經銷商：順利通汽車</div>
@@ -666,25 +682,25 @@
 
         <table class="pdf-table">
           <colgroup>
-            <col style="width: 3.2%;" /> <!-- 序號 -->
-            <col style="width: 4.5%;" /> <!-- 據點 -->
-            <col style="width: 7.0%;" /> <!-- 銷售顧問 -->
-            <col style="width: 8.5%;" /> <!-- 客戶姓名 -->
-            <col style="width: 5.5%;" /> <!-- 試駕同意書填寫相符 -->
-            <col style="width: 8.5%;" /> <!-- DMS試車單號 -->
-            <col style="width: 2.8%;" /> <!-- 月 -->
-            <col style="width: 2.8%;" /> <!-- 日 -->
-            <col style="width: 5.2%;" /> <!-- 開始時間 -->
-            <col style="width: 6.8%;" /> <!-- 開始里程 -->
-            <col style="width: 5.2%;" /> <!-- 結束時間 -->
-            <col style="width: 6.8%;" /> <!-- 結束里程 -->
-            <col style="width: 4.6%;" /> <!-- e-Tag -->
-            <col style="width: 4.6%;" /> <!-- 外觀 -->
-            <col style="width: 4.6%;" /> <!-- 內裝 -->
-            <col style="width: 2.8%;" /> <!-- 加油月 -->
-            <col style="width: 2.8%;" /> <!-- 加油日 -->
-            <col style="width: 6.8%;" /> <!-- 加油金額 -->
-            <col style="width: 7.0%;" /> <!-- 據點長簽核 -->
+            <col style="width: 3.2%;" />
+            <col style="width: 4.5%;" />
+            <col style="width: 7.0%;" />
+            <col style="width: 8.5%;" />
+            <col style="width: 5.5%;" />
+            <col style="width: 8.5%;" />
+            <col style="width: 2.8%;" />
+            <col style="width: 2.8%;" />
+            <col style="width: 5.2%;" />
+            <col style="width: 6.8%;" />
+            <col style="width: 5.2%;" />
+            <col style="width: 6.8%;" />
+            <col style="width: 4.6%;" />
+            <col style="width: 4.6%;" />
+            <col style="width: 4.6%;" />
+            <col style="width: 2.8%;" />
+            <col style="width: 2.8%;" />
+            <col style="width: 6.8%;" />
+            <col style="width: 7.0%;" />
           </colgroup>
           <thead>
             <tr>
