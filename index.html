@@ -38,537 +38,204 @@
       gap: 10px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge {
-      background: var(--accent);
-      color: #fff;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 4px;
-      letter-spacing: 1px;
-      font-size: 14px;
+      background: var(--accent); color: #fff; font-weight: 800;
+      padding: 4px 10px; border-radius: 4px; letter-spacing: 1px; font-size: 14px;
     }
-    .brand h1 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 700; }
     .sync-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      background: rgba(255,255,255,0.12);
-      padding: 6px 12px;
-      border-radius: 999px;
+      display: flex; align-items: center; gap: 10px; font-size: 12px;
+      background: rgba(255,255,255,0.12); padding: 6px 12px; border-radius: 999px;
     }
-    .sync-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-      display: inline-block;
-    }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block; }
     .sync-dot.loading { background: #fbbf24; }
     .sync-dot.error { background: #ef4444; }
     .btn-sync {
-      background: #fff;
-      color: var(--primary);
-      border: none;
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      background: #fff; color: var(--primary); border: none; border-radius: 999px;
+      padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
     .btn-sync:hover { background: #e5e7eb; }
 
     nav.tabs {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      overflow-x: auto;
-      padding: 0 12px;
+      background: #fff; border-bottom: 1px solid var(--border);
+      display: flex; overflow-x: auto; padding: 0 12px;
     }
     nav.tabs button {
-      background: none;
-      border: none;
-      padding: 12px 16px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      border-bottom: 3px solid transparent;
-      white-space: nowrap;
+      background: none; border: none; padding: 12px 16px; font-size: 14px;
+      font-weight: 600; color: var(--muted); cursor: pointer;
+      border-bottom: 3px solid transparent; white-space: nowrap;
     }
-    nav.tabs button.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
+    nav.tabs button.active { color: var(--primary); border-bottom-color: var(--primary); }
 
-    main {
-      max-width: 1280px;
-      margin: 16px auto;
-      padding: 0 16px 40px;
-    }
+    main { max-width: 1280px; margin: 16px auto; padding: 0 16px 40px; }
 
-    .model-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .model-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .model-chip {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--text);
-      transition: all 0.15s;
+      background: #fff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 14px; font-size: 14px; font-weight: 600; cursor: pointer;
+      color: var(--text); transition: all 0.15s;
     }
     .model-chip:hover { border-color: var(--primary); }
-    .model-chip.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .model-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .status-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px; margin-bottom: 16px;
     }
     .stat-card {
-      background: var(--card);
-      border-radius: 10px;
-      padding: 12px 14px;
-      border: 1px solid #e5e7eb;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+      background: var(--card); border-radius: 10px; padding: 12px 14px;
+      border: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(0,0,0,0.04);
     }
-    .stat-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .stat-value {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--primary-dark);
-      word-break: break-all;
-    }
+    .stat-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .stat-value { font-size: 16px; font-weight: 700; color: var(--primary-dark); word-break: break-all; }
 
     .panel {
-      display: none;
-      background: var(--card);
-      border-radius: 10px;
-      padding: 18px;
-      border: 1px solid #e5e7eb;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      display: none; background: var(--card); border-radius: 10px;
+      padding: 18px; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
     .panel.active { display: block; }
 
     .section-title {
-      margin: 0 0 14px;
-      font-size: 16px;
-      color: var(--primary-dark);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
+      margin: 0 0 14px; font-size: 16px; color: var(--primary-dark);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
     }
 
-    .mode-switch {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .mode-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .mode-btn {
-      padding: 7px 14px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 7px 14px; border-radius: 6px; border: 1px solid var(--border);
+      background: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
     }
-    .mode-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
+    .mode-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
     .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
     }
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
     .form-group.full { grid-column: 1 / -1; }
-    label {
-      font-size: 13px;
-      font-weight: 600;
-      color: #374151;
-    }
+    label { font-size: 13px; font-weight: 600; color: #374151; }
     input, select, textarea {
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 14px;
-      font-family: inherit;
-      background: #fff;
+      padding: 9px 10px; border: 1px solid var(--border); border-radius: 6px;
+      font-size: 14px; font-family: inherit; background: #fff;
     }
     input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
+      outline: none; border-color: var(--primary);
       box-shadow: 0 0 0 2px rgba(0,51,153,0.12);
     }
-    .hint {
-      font-size: 12px;
-      color: var(--warning);
-      margin-top: 2px;
-    }
+    .hint { font-size: 12px; color: var(--warning); margin-top: 2px; }
 
     .check-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-      padding: 8px 10px;
-      background: #f9fafb;
-      border-radius: 6px;
-      border: 1px solid #e5e7eb;
+      display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+      padding: 8px 10px; background: #f9fafb; border-radius: 6px; border: 1px solid #e5e7eb;
     }
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .check-item { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; cursor: pointer; }
     .check-item input { width: 16px; height: 16px; }
 
     .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
+      background: var(--primary); color: #fff; border: none; padding: 10px 18px;
+      border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer;
     }
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-secondary {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      background: #fff; color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
     .btn-danger {
-      background: #fee2e2;
-      color: #b91c1c;
-      border: 1px solid #fecaca;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca;
+      padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn-warning {
+      background: #fef3c7; color: #92400e; border: 1px solid #fde68a;
+      padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
     .btn-success {
-      background: #d1fae5;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
+      background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0;
+      padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-block;
     }
 
-    .table-wrap {
-      overflow-x: auto;
-      background: #fff;
-    }
-    table.sheet {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 680px;
-      font-size: 12px;
-    }
+    .table-wrap { overflow-x: auto; background: #fff; }
+    table.sheet { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 12px; }
     table.sheet th, table.sheet td {
-      border: 1px solid #374151;
-      padding: 5px 6px;
-      text-align: center;
-      vertical-align: middle;
+      border: 1px solid #374151; padding: 5px 6px; text-align: center; vertical-align: middle;
     }
-    table.sheet thead th {
-      background: #eef2ff;
-      font-weight: 700;
-      color: #111827;
-    }
+    table.sheet thead th { background: #eef2ff; font-weight: 700; color: #111827; }
 
-    /* === 原版 PDF《SUZUKI 試乘車管理登記表》專用樣式 === */
     .pdf-paper {
-      background: #fff;
-      color: #000;
-      min-width: 1040px;
-      padding: 6px 2px;
+      background: #fff; color: #000; min-width: 1040px; padding: 6px 2px;
       font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
     }
     .pdf-top-title {
-      position: relative;
-      text-align: center;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      margin-bottom: 6px;
-      min-height: 30px;
-      line-height: 30px;
+      position: relative; text-align: center; font-size: 20px; font-weight: 800;
+      letter-spacing: 2px; margin-bottom: 6px; min-height: 30px; line-height: 30px;
     }
     .pdf-logo-right {
-      position: absolute;
-      right: 2px;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      align-items: center;
+      position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+      display: flex; align-items: center;
     }
-    .pdf-logo-right svg {
-      height: 25px;
-      width: auto;
-      display: block;
-    }
+    .pdf-logo-right svg { height: 25px; width: auto; display: block; }
     .pdf-meta-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      padding: 0 2px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; font-weight: 700; margin-bottom: 4px; padding: 0 2px;
     }
     table.pdf-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-      border: 2px solid #000;
-      font-size: 11px;
+      width: 100%; border-collapse: collapse; table-layout: fixed;
+      border: 2px solid #000; font-size: 11px;
     }
     table.pdf-table th, table.pdf-table td {
-      border: 1px solid #000;
-      text-align: center;
-      vertical-align: middle;
-      padding: 2px 3px;
-      color: #000;
-      word-break: break-all;
+      border: 1px solid #000; text-align: center; vertical-align: middle;
+      padding: 2px 3px; color: #000; word-break: break-all;
     }
-    table.pdf-table thead th {
-      background: #fff;
-      font-weight: 700;
-      line-height: 1.25;
-      padding: 3px 2px;
-    }
-    table.pdf-table tbody tr {
-      height: 29px;
-    }
-    .pdf-cell-flex {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 2px;
-      font-size: 11px;
-    }
-    .pdf-note-label {
-      font-weight: 700;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-    .pdf-note-content {
-      text-align: left !important;
-      vertical-align: top !important;
-      padding: 5px 8px !important;
-      font-size: 11px;
-      line-height: 1.55;
-    }
+    table.pdf-table thead th { background: #fff; font-weight: 700; line-height: 1.25; padding: 3px 2px; }
+    table.pdf-table tbody tr { height: 29px; }
+    .pdf-cell-flex { display: flex; justify-content: space-between; align-items: center; padding: 0 2px; font-size: 11px; }
+    .pdf-note-label { font-weight: 700; font-size: 13px; line-height: 1.8; }
+    .pdf-note-content { text-align: left !important; vertical-align: top !important; padding: 5px 8px !important; font-size: 11px; line-height: 1.55; }
 
-    .pagination {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
+    .pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
     .admin-lock-box {
-      max-width: 360px;
-      margin: 24px auto;
-      text-align: center;
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      padding: 24px 20px;
+      max-width: 360px; margin: 24px auto; text-align: center;
+      background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 24px 20px;
     }
-    .admin-lock-box h3 {
-      margin: 0 0 8px;
-      color: var(--primary-dark);
-    }
-    .admin-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 16px;
-    }
-    .admin-card {
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 14px;
-      background: #f9fafb;
-    }
-    .car-edit-card {
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 10px;
-    }
-    .car-edit-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .car-edit-grid label {
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .car-edit-grid input, .car-edit-grid select {
-      padding: 6px 8px;
-      font-size: 13px;
-    }
-    .list-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-    .list-row input {
-      flex: 1;
-      min-width: 0;
-      padding: 6px 8px;
-      font-size: 13px;
-    }
+    .admin-lock-box h3 { margin: 0 0 8px; color: var(--primary-dark); }
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .admin-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; background: #f9fafb; }
+    .car-edit-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+    .car-edit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 8px; }
+    .car-edit-grid label { font-size: 11px; color: var(--muted); }
+    .car-edit-grid input, .car-edit-grid select { padding: 6px 8px; font-size: 13px; }
+    .list-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .list-row input { flex: 1; min-width: 120px; padding: 6px 8px; font-size: 13px; }
 
     .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #111827;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 13px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      z-index: 999;
+      position: fixed; bottom: 20px; right: 20px; background: #111827; color: #fff;
+      padding: 10px 16px; border-radius: 8px; font-size: 13px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2); opacity: 0; pointer-events: none;
+      transition: opacity 0.2s; z-index: 999;
     }
     .toast.show { opacity: 1; }
 
-    /* === A4 橫式單頁完整列印最佳化 === */
     @media print {
-      @page {
-        size: A4 landscape;
-        margin: 5mm 6mm;
-      }
-      header, nav.tabs, .model-bar, .status-grid, .no-print, .pagination {
-        display: none !important;
-      }
-      body {
-        background: #fff !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-      main {
-        margin: 0 !important;
-        padding: 0 !important;
-        max-width: none !important;
-      }
-      .panel {
-        display: none !important;
-        border: none !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-      }
-      #panel-sheet {
-        display: block !important;
-      }
-      .table-wrap {
-        overflow: visible !important;
-      }
-      .pdf-paper {
-        min-width: 0 !important;
-        width: 100% !important;
-        padding: 0 !important;
-        page-break-inside: avoid;
-      }
-      .pdf-top-title {
-        font-size: 18px !important;
-        margin-bottom: 3px !important;
-        min-height: 24px !important;
-        line-height: 24px !important;
-      }
-      .pdf-logo-right svg {
-        height: 22px !important;
-      }
-      .pdf-meta-bar {
-        font-size: 12px !important;
-        margin-bottom: 3px !important;
-      }
-      table.pdf-table {
-        font-size: 10px !important;
-        page-break-inside: avoid;
-      }
-      table.pdf-table thead th {
-        padding: 2px 1px !important;
-        line-height: 1.15 !important;
-      }
-      table.pdf-table tbody tr {
-        height: 23px !important;
-      }
-      table.pdf-table td {
-        padding: 1px 2px !important;
-      }
-      .pdf-note-label {
-        font-size: 11px !important;
-        line-height: 1.3 !important;
-      }
-      .pdf-note-content {
-        padding: 3px 6px !important;
-        font-size: 10px !important;
-        line-height: 1.35 !important;
-      }
+      @page { size: A4 landscape; margin: 5mm 6mm; }
+      header, nav.tabs, .model-bar, .status-grid, .no-print, .pagination { display: none !important; }
+      body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+      main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+      .panel { display: none !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+      #panel-sheet { display: block !important; }
+      .table-wrap { overflow: visible !important; }
+      .pdf-paper { min-width: 0 !important; width: 100% !important; padding: 0 !important; page-break-inside: avoid; }
+      .pdf-top-title { font-size: 18px !important; margin-bottom: 3px !important; min-height: 24px !important; line-height: 24px !important; }
+      .pdf-logo-right svg { height: 22px !important; }
+      .pdf-meta-bar { font-size: 12px !important; margin-bottom: 3px !important; }
+      table.pdf-table { font-size: 10px !important; page-break-inside: avoid; }
+      table.pdf-table thead th { padding: 2px 1px !important; line-height: 1.15 !important; }
+      table.pdf-table tbody tr { height: 23px !important; }
+      table.pdf-table td { padding: 1px 2px !important; }
+      .pdf-note-label { font-size: 11px !important; line-height: 1.3 !important; }
+      .pdf-note-content { padding: 3px 6px !important; font-size: 10px !important; line-height: 1.35 !important; }
     }
   </style>
 </head>
@@ -597,37 +264,17 @@
   <div id="modelBar" class="model-bar"></div>
 
   <div class="status-grid">
-    <div class="stat-card">
-      <div class="stat-label">目前車型</div>
-      <div id="stModel" class="stat-value">-</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">車牌號碼</div>
-      <div id="stPlate" class="stat-value">-</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">最後填入日期</div>
-      <div id="stDate" class="stat-value">尚無紀錄</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">上一手試乘業務</div>
-      <div id="stAdvisor" class="stat-value">-</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">試乘結束時間</div>
-      <div id="stEndTime" class="stat-value">-</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">試乘結束里程</div>
-      <div id="stEndKm" class="stat-value">-</div>
-    </div>
+    <div class="stat-card"><div class="stat-label">目前車型</div><div id="stModel" class="stat-value">-</div></div>
+    <div class="stat-card"><div class="stat-label">車牌號碼</div><div id="stPlate" class="stat-value">-</div></div>
+    <div class="stat-card"><div class="stat-label">最後填入日期</div><div id="stDate" class="stat-value">尚無紀錄</div></div>
+    <div class="stat-card"><div class="stat-label">上一手試乘業務</div><div id="stAdvisor" class="stat-value">-</div></div>
+    <div class="stat-card"><div class="stat-label">試乘結束時間</div><div id="stEndTime" class="stat-value">-</div></div>
+    <div class="stat-card"><div class="stat-label">試乘結束里程</div><div id="stEndKm" class="stat-value">-</div></div>
   </div>
 
   <!-- 分頁1：填寫試乘表 -->
   <section id="panel-form" class="panel active">
-    <div class="section-title">
-      <span>新增試乘／公務／加油紀錄</span>
-    </div>
+    <div class="section-title"><span>新增試乘／公務／加油紀錄</span></div>
 
     <div class="mode-switch">
       <button type="button" class="mode-btn active" data-mode="試乘" onclick="setMode('試乘')">一般試乘</button>
@@ -651,38 +298,14 @@
           <input id="f-dms" type="text" placeholder="選填或輸入單號" />
           <div id="hint-dms" class="hint"></div>
         </div>
-        <div class="form-group">
-          <label for="f-date">日期</label>
-          <input id="f-date" type="date" required />
-        </div>
-        <div class="form-group">
-          <label for="f-startTime">開始時間</label>
-          <input id="f-startTime" type="time" required />
-        </div>
-        <div class="form-group">
-          <label for="f-startKm">開始里程 (KM)</label>
-          <input id="f-startKm" type="number" min="0" required placeholder="自動帶入上次結束里程" />
-        </div>
-        <div class="form-group">
-          <label for="f-endTime">結束時間</label>
-          <input id="f-endTime" type="time" required />
-        </div>
-        <div class="form-group">
-          <label for="f-endKm">結束里程 (KM)</label>
-          <input id="f-endKm" type="number" min="0" required placeholder="請輸入歸還里程" />
-        </div>
-        <div class="form-group">
-          <label for="f-fuelDate">加油日期（選填）</label>
-          <input id="f-fuelDate" type="date" />
-        </div>
-        <div class="form-group">
-          <label for="f-fuelAmount">加油金額（元，選填）</label>
-          <input id="f-fuelAmount" type="number" min="0" placeholder="例如：1000" />
-        </div>
-        <div class="form-group">
-          <label for="f-managerSign">據點長簽核（選填）</label>
-          <input id="f-managerSign" type="text" placeholder="簽核姓名" />
-        </div>
+        <div class="form-group"><label for="f-date">日期</label><input id="f-date" type="date" required /></div>
+        <div class="form-group"><label for="f-startTime">開始時間</label><input id="f-startTime" type="time" required /></div>
+        <div class="form-group"><label for="f-startKm">開始里程 (KM)</label><input id="f-startKm" type="number" min="0" required placeholder="自動帶入上次結束里程" /></div>
+        <div class="form-group"><label for="f-endTime">結束時間</label><input id="f-endTime" type="time" required /></div>
+        <div class="form-group"><label for="f-endKm">結束里程 (KM)</label><input id="f-endKm" type="number" min="0" required placeholder="請輸入歸還里程" /></div>
+        <div class="form-group"><label for="f-fuelDate">加油日期（選填）</label><input id="f-fuelDate" type="date" /></div>
+        <div class="form-group"><label for="f-fuelAmount">加油金額（元，選填）</label><input id="f-fuelAmount" type="number" min="0" placeholder="例如：1000" /></div>
+        <div class="form-group"><label for="f-managerSign">據點長簽核（選填）</label><input id="f-managerSign" type="text" placeholder="簽核姓名" /></div>
         <div class="form-group full">
           <label>試乘車點檢</label>
           <div class="check-row">
@@ -720,7 +343,6 @@
         <div class="pdf-top-title">
           SUZUKI 試乘車管理登記表
           <div class="pdf-logo-right">
-            <!-- 高還原純黑印刷版 SUZUKI 向量 Logo -->
             <svg viewBox="0 0 360 72" xmlns="http://www.w3.org/2000/svg" aria-label="SUZUKI">
               <path fill="#000000" d="M36 4 L64 21 L44 33 L65 46 L36 68 L8 51 L28 39 L7 26 Z M20 26 L36 36 L49 28 L36 20 Z M52 46 L36 36 L23 44 L36 52 Z"/>
               <g fill="#000000">
@@ -743,57 +365,28 @@
 
         <table class="pdf-table">
           <colgroup>
-            <col style="width: 3.2%;" />
-            <col style="width: 4.5%;" />
-            <col style="width: 7.0%;" />
-            <col style="width: 8.5%;" />
-            <col style="width: 5.5%;" />
-            <col style="width: 8.5%;" />
-            <col style="width: 2.8%;" />
-            <col style="width: 2.8%;" />
-            <col style="width: 5.2%;" />
-            <col style="width: 6.8%;" />
-            <col style="width: 5.2%;" />
-            <col style="width: 6.8%;" />
-            <col style="width: 4.6%;" />
-            <col style="width: 4.6%;" />
-            <col style="width: 4.6%;" />
-            <col style="width: 2.8%;" />
-            <col style="width: 2.8%;" />
-            <col style="width: 6.8%;" />
+            <col style="width: 3.2%;" /><col style="width: 4.5%;" /><col style="width: 7.0%;" />
+            <col style="width: 8.5%;" /><col style="width: 5.5%;" /><col style="width: 8.5%;" />
+            <col style="width: 2.8%;" /><col style="width: 2.8%;" /><col style="width: 5.2%;" />
+            <col style="width: 6.8%;" /><col style="width: 5.2%;" /><col style="width: 6.8%;" />
+            <col style="width: 4.6%;" /><col style="width: 4.6%;" /><col style="width: 4.6%;" />
+            <col style="width: 2.8%;" /><col style="width: 2.8%;" /><col style="width: 6.8%;" />
             <col style="width: 7.0%;" />
           </colgroup>
           <thead>
             <tr>
-              <th rowspan="3">序<br>號</th>
-              <th rowspan="3">據<br>點</th>
-              <th rowspan="3">銷售顧問</th>
-              <th rowspan="3">客戶姓名</th>
-              <th rowspan="3">試駕同意書<br>填寫相符</th>
-              <th rowspan="3">DMS<br>試車單號</th>
-              <th colspan="6">試乘資訊</th>
-              <th colspan="3">試乘車點檢</th>
-              <th colspan="2" rowspan="2">加油日期</th>
-              <th rowspan="3">加油<br>金額</th>
+              <th rowspan="3">序<br>號</th><th rowspan="3">據<br>點</th><th rowspan="3">銷售顧問</th>
+              <th rowspan="3">客戶姓名</th><th rowspan="3">試駕同意書<br>填寫相符</th><th rowspan="3">DMS<br>試車單號</th>
+              <th colspan="6">試乘資訊</th><th colspan="3">試乘車點檢</th>
+              <th colspan="2" rowspan="2">加油日期</th><th rowspan="3">加油<br>金額</th>
               <th rowspan="3">據點長<br>簽核<br><span style="font-size:9px; font-weight:normal;">每日(或調撥時)</span></th>
             </tr>
             <tr>
-              <th rowspan="2">月</th>
-              <th rowspan="2">日</th>
-              <th colspan="2">開始</th>
-              <th colspan="2">結束</th>
-              <th rowspan="2">e-Tag</th>
-              <th rowspan="2">外觀</th>
-              <th rowspan="2">內裝</th>
+              <th rowspan="2">月</th><th rowspan="2">日</th>
+              <th colspan="2">開始</th><th colspan="2">結束</th>
+              <th rowspan="2">e-Tag</th><th rowspan="2">外觀</th><th rowspan="2">內裝</th>
             </tr>
-            <tr>
-              <th>時間</th>
-              <th>里程</th>
-              <th>時間</th>
-              <th>里程</th>
-              <th>月</th>
-              <th>日</th>
-            </tr>
+            <tr><th>時間</th><th>里程</th><th>時間</th><th>里程</th><th>月</th><th>日</th></tr>
           </thead>
           <tbody id="sheetBody"></tbody>
           <tfoot>
@@ -817,10 +410,10 @@
     </div>
   </section>
 
-  <!-- 分頁3：預約試乘 -->
+  <!-- 分頁3：預約試乘（自動邀請業務 Gmail 並同步修改/取消） -->
   <section id="panel-booking" class="panel">
     <div class="section-title">
-      <span>預約試乘與 Google 日曆提醒</span>
+      <span id="bookingFormTitle">預約試乘與 Google 日曆自動邀請</span>
     </div>
 
     <form id="bookingForm" onsubmit="submitBooking(event)" style="margin-bottom: 20px;">
@@ -874,14 +467,13 @@
 
       <div id="bookingConflictAlert" style="display:none; margin-top:12px; padding:10px 12px; border-radius:6px; font-size:13px; font-weight:600;"></div>
 
-      <div style="margin-top: 14px;">
-        <button type="submit" class="btn-primary">建立預約並產生 Google 提醒</button>
+      <div style="margin-top: 14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="bookingSubmitBtn" type="submit" class="btn-primary">建立預約並發送日曆邀請</button>
+        <button id="bookingCancelEditBtn" type="button" class="btn-secondary" style="display:none;" onclick="cancelEditBooking()">放棄修改</button>
       </div>
     </form>
 
-    <div class="section-title">
-      <span>預約試乘清單</span>
-    </div>
+    <div class="section-title"><span>預約試乘清單</span></div>
     <div class="table-wrap" style="border:1px solid #e5e7eb;">
       <table class="sheet">
         <thead>
@@ -891,7 +483,7 @@
             <th>時段</th>
             <th>客戶名稱</th>
             <th>負責業務</th>
-            <th>Google 日曆提醒</th>
+            <th>操作</th>
           </tr>
         </thead>
         <tbody id="bookingBody"></tbody>
@@ -913,7 +505,7 @@
 
     <div id="adminContent" style="display:none;">
       <div class="section-title">
-        <span>後台管理（車型、狀態看板與業務名單）</span>
+        <span>後台管理（車型、狀態看板與業務 Gmail 名單）</span>
         <button class="btn-secondary" onclick="lockAdmin()">鎖定後台</button>
       </div>
 
@@ -929,12 +521,14 @@
           </div>
         </div>
 
-        <div class="admin-card">
-          <h3 style="margin:0 0 10px; font-size:15px;">銷售顧問名單管理</h3>
+        <div class="admin-card" style="grid-column: 1 / -1;">
+          <h3 style="margin:0 0 6px; font-size:15px;">銷售顧問與 Google 信箱（Gmail）管理</h3>
+          <p style="font-size:12px; color:#6b7280; margin:0 0 10px;">登記業務的 Gmail 後，預約試乘會自動寄送日曆邀請到該業務的 Google 日曆；修改或取消時也會自動同步更新或刪除。</p>
           <div id="adminAdvisorsList"></div>
           <div class="list-row" style="margin-top:12px;">
-            <input id="newAdvisorName" type="text" placeholder="輸入新業務姓名" />
-            <button class="btn-primary" style="padding:6px 12px;" onclick="addAdvisor()">新增</button>
+            <input id="newAdvisorName" type="text" placeholder="新業務姓名" />
+            <input id="newAdvisorEmail" type="email" placeholder="業務 Gmail（例：name@gmail.com）" />
+            <button class="btn-primary" style="padding:6px 12px;" onclick="addAdvisor()">新增業務</button>
           </div>
         </div>
 
@@ -967,22 +561,38 @@
     { model: "Jimny", plate: "MNO-7890", lastDate: "", lastAdvisor: "", lastEndTime: "", lastEndKm: "" }
   ];
 
-  const DEFAULT_ADVISORS = ["劉江偉", "蔡威德", "陳冠伶", "陳媺媐", "黃振瑞", "黃煒森", "洪瑞明"];
+  const DEFAULT_ADVISORS = [
+    { name: "劉江偉", email: "" },
+    { name: "蔡威德", email: "" },
+    { name: "陳冠伶", email: "" },
+    { name: "陳媺媐", email: "" },
+    { name: "黃振瑞", email: "" },
+    { name: "黃煒森", email: "" },
+    { name: "洪瑞明", email: "" }
+  ];
+
+  // 相容舊版純字串陣列格式
+  function normalizeAdvisors(list) {
+    if (!Array.isArray(list) || list.length === 0) return DEFAULT_ADVISORS;
+    return list.map(item => typeof item === "string"
+      ? { name: item, email: "" }
+      : { name: String(item.name || "").trim(), email: String(item.email || "").trim() }
+    ).filter(a => a.name !== "");
+  }
 
   let state = {
     cars: JSON.parse(localStorage.getItem("suzuki_cars")) || DEFAULT_CARS,
-    advisors: JSON.parse(localStorage.getItem("suzuki_advisors")) || DEFAULT_ADVISORS,
+    advisors: normalizeAdvisors(JSON.parse(localStorage.getItem("suzuki_advisors"))),
     records: JSON.parse(localStorage.getItem("suzuki_records")) || [],
     bookings: JSON.parse(localStorage.getItem("suzuki_bookings")) || [],
     currentModel: "",
     currentMode: "試乘",
     currentPage: 1,
-    adminUnlocked: false
+    adminUnlocked: false,
+    editingBookingId: null
   };
 
-  function getAdminPin() {
-    return localStorage.getItem("suzuki_admin_pin") || DEFAULT_ADMIN_PIN;
-  }
+  function getAdminPin() { return localStorage.getItem("suzuki_admin_pin") || DEFAULT_ADMIN_PIN; }
 
   function unlockAdmin(e) {
     e.preventDefault();
@@ -1008,10 +618,7 @@
 
   function changeAdminPin() {
     const newPin = document.getElementById("newAdminPin").value.trim();
-    if (!newPin || newPin.length < 4) {
-      alert("請輸入至少 4 碼的新密碼");
-      return;
-    }
+    if (!newPin || newPin.length < 4) { alert("請輸入至少 4 碼的新密碼"); return; }
     localStorage.setItem("suzuki_admin_pin", newPin);
     document.getElementById("newAdminPin").value = "";
     showToast("後台密碼已更新");
@@ -1044,7 +651,7 @@
       const data = await res.json();
       if (data.status === "ok") {
         if (Array.isArray(data.cars) && data.cars.length > 0) state.cars = data.cars;
-        if (Array.isArray(data.advisors) && data.advisors.length > 0) state.advisors = data.advisors;
+        if (Array.isArray(data.advisors) && data.advisors.length > 0) state.advisors = normalizeAdvisors(data.advisors);
         if (Array.isArray(data.records)) state.records = data.records;
         if (Array.isArray(data.bookings)) state.bookings = data.bookings;
         if (!state.currentModel || !state.cars.some(c => c.model === state.currentModel)) {
@@ -1053,9 +660,7 @@
         saveLocal();
         renderAll();
         const now = new Date();
-        const hh = String(now.getHours()).padStart(2, "0");
-        const mm = String(now.getMinutes()).padStart(2, "0");
-        setSyncStatus("", `已同步 ${hh}:${mm}`);
+        setSyncStatus("", `已同步 ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`);
       } else {
         setSyncStatus("error", "同步回應異常");
       }
@@ -1083,16 +688,9 @@
   }
 
   function switchTab(tab) {
-    document.querySelectorAll("nav.tabs button").forEach(b => {
-      b.classList.toggle("active", b.dataset.tab === tab);
-    });
-    document.querySelectorAll(".panel").forEach(p => {
-      p.classList.toggle("active", p.id === "panel-" + tab);
-    });
-    if (tab === "booking") {
-      populateAdvisorSelects();
-      checkBookingConflictUI();
-    }
+    document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
+    if (tab === "booking") { populateAdvisorSelects(); checkBookingConflictUI(); }
     if (tab === "admin") {
       if (state.adminUnlocked) {
         document.getElementById("adminLockScreen").style.display = "none";
@@ -1108,28 +706,19 @@
   function selectModel(model) {
     state.currentModel = model;
     state.currentPage = 1;
-    renderModelBar();
-    renderStatus();
-    renderSheet();
-    prefillStartKm();
+    renderModelBar(); renderStatus(); renderSheet(); prefillStartKm();
     const bModel = document.getElementById("b-model");
-    if (bModel) {
-      bModel.value = model;
-      checkBookingConflictUI();
-    }
+    if (bModel && !state.editingBookingId) { bModel.value = model; checkBookingConflictUI(); }
   }
 
   function setMode(mode) {
     state.currentMode = mode;
-    document.querySelectorAll(".mode-btn").forEach(b => {
-      b.classList.toggle("active", b.dataset.mode === mode);
-    });
+    document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
     const custInput = document.getElementById("f-customer");
     const custHint = document.getElementById("hint-customer");
     const dmsHint = document.getElementById("hint-dms");
     if (mode === "公務") {
-      custInput.value = "";
-      custInput.placeholder = "請填寫起／訖地點";
+      custInput.value = ""; custInput.placeholder = "請填寫起／訖地點";
       custHint.textContent = "公務模式：請於此欄填寫「起／訖」地點";
       dmsHint.textContent = "公務模式：請於此欄填寫「執行項目」";
     } else if (mode === "加油") {
@@ -1138,20 +727,12 @@
       dmsHint.textContent = "加油模式：請於此欄填寫「發票號碼」";
     } else {
       if (custInput.value === "加油") custInput.value = "";
-      custInput.placeholder = "請輸入客戶姓名";
-      custHint.textContent = "";
-      dmsHint.textContent = "";
+      custInput.placeholder = "請輸入客戶姓名"; custHint.textContent = ""; dmsHint.textContent = "";
     }
   }
 
-  function getRecordsForModel(model) {
-    return state.records.filter(r => r.model === model);
-  }
-
-  function getLatestRecord(model) {
-    const list = getRecordsForModel(model);
-    return list.length > 0 ? list[list.length - 1] : null;
-  }
+  function getRecordsForModel(model) { return state.records.filter(r => r.model === model); }
+  function getLatestRecord(model) { const list = getRecordsForModel(model); return list.length > 0 ? list[list.length - 1] : null; }
 
   function getEffectiveStatus(model) {
     const car = state.cars.find(c => c.model === model);
@@ -1168,28 +749,22 @@
 
   function prefillStartKm() {
     const st = getEffectiveStatus(state.currentModel);
-    const startKmInput = document.getElementById("f-startKm");
-    if (st.endKm !== undefined && st.endKm !== "") {
-      startKmInput.value = st.endKm;
-    } else {
-      startKmInput.value = "";
-    }
+    document.getElementById("f-startKm").value = (st.endKm !== undefined && st.endKm !== "") ? st.endKm : "";
   }
 
   function renderModelBar() {
-    const bar = document.getElementById("modelBar");
-    bar.innerHTML = state.cars.map(c => `
+    document.getElementById("modelBar").innerHTML = state.cars.map(c => `
       <button type="button" class="model-chip ${c.model === state.currentModel ? "active" : ""}"
-        onclick="selectModel('${escapeAttr(c.model)}')">
-        ${escapeHtml(c.model)}
-      </button>
+        onclick="selectModel('${escapeAttr(c.model)}')">${escapeHtml(c.model)}</button>
     `).join("");
 
     const bModel = document.getElementById("b-model");
     if (bModel) {
+      const prev = bModel.value;
       bModel.innerHTML = state.cars.map(c =>
         `<option value="${escapeAttr(c.model)}" ${c.model === state.currentModel ? "selected" : ""}>${escapeHtml(c.model)} (${escapeHtml(c.plate)})</option>`
       ).join("");
+      if (state.editingBookingId && state.cars.some(c => c.model === prev)) bModel.value = prev;
     }
   }
 
@@ -1204,27 +779,23 @@
   }
 
   function populateAdvisorSelects() {
-    const options = state.advisors.map(name =>
-      `<option value="${escapeAttr(name)}">${escapeHtml(name)}</option>`
+    const options = state.advisors.map(a =>
+      `<option value="${escapeAttr(a.name)}">${escapeHtml(a.name)}</option>`
     ).join("");
     const fSel = document.getElementById("f-advisor");
     const bSel = document.getElementById("b-advisor");
-    const prevF = fSel.value;
-    const prevB = bSel.value;
+    const prevF = fSel.value, prevB = bSel.value;
     fSel.innerHTML = options || `<option value="">請先至後台新增業務</option>`;
     bSel.innerHTML = options || `<option value="">請先至後台新增業務</option>`;
-    if (state.advisors.includes(prevF)) fSel.value = prevF;
-    if (state.advisors.includes(prevB)) bSel.value = prevB;
+    if (state.advisors.some(a => a.name === prevF)) fSel.value = prevF;
+    if (state.advisors.some(a => a.name === prevB)) bSel.value = prevB;
   }
 
   function splitMonthDay(val) {
     const dStr = formatDate(val);
     if (!dStr) return { m: "", d: "" };
     const parts = dStr.split("-");
-    if (parts.length === 3) {
-      return { m: String(parseInt(parts[1], 10)), d: String(parseInt(parts[2], 10)) };
-    }
-    return { m: "", d: "" };
+    return parts.length === 3 ? { m: String(parseInt(parts[1], 10)), d: String(parseInt(parts[2], 10)) } : { m: "", d: "" };
   }
 
   function renderSheet() {
@@ -1242,73 +813,44 @@
     document.getElementById("sheetPageInfo").textContent = `第 ${state.currentPage} / ${totalPages} 頁`;
     document.getElementById("pageText").textContent = `第 ${state.currentPage} / ${totalPages} 頁`;
 
-    const tbody = document.getElementById("sheetBody");
-    let html = "";
     const notes = [];
+    let html = "";
     for (let i = 0; i < perPage; i++) {
       const idx = start + i + 1;
       const r = pageRows[i];
       if (r) {
         if (r.note) notes.push(`#${idx} ${r.note}`);
-        const md = splitMonthDay(r.date);
-        const fmd = splitMonthDay(r.fuelDate);
-        const consentOk = (r.consent === true || r.consent === "是");
-        const etagOk = (r.etag === true || r.etag === "正常");
-        const extOk = (r.exterior === true || r.exterior === "正常");
-        const intOk = (r.interior === true || r.interior === "正常");
+        const md = splitMonthDay(r.date), fmd = splitMonthDay(r.fuelDate);
         html += `<tr>
-          <td>${idx}</td>
-          <td>${escapeHtml(r.branch || "")}</td>
-          <td>${escapeHtml(r.consultant || "")}</td>
-          <td>${escapeHtml(r.customer || "")}</td>
-          <td>${consentOk ? "☑是" : "□是"}</td>
-          <td>${escapeHtml(r.dms || "")}</td>
-          <td>${md.m}</td>
-          <td>${md.d}</td>
+          <td>${idx}</td><td>${escapeHtml(r.branch || "")}</td><td>${escapeHtml(r.consultant || "")}</td>
+          <td>${escapeHtml(r.customer || "")}</td><td>${(r.consent === true || r.consent === "是") ? "☑是" : "□是"}</td>
+          <td>${escapeHtml(r.dms || "")}</td><td>${md.m}</td><td>${md.d}</td>
           <td>${escapeHtml(formatTime(r.startTime)) || ":"}</td>
           <td><div class="pdf-cell-flex"><span>${r.startKm !== "" && r.startKm !== undefined ? escapeHtml(r.startKm) : ""}</span><span>KM</span></div></td>
           <td>${escapeHtml(formatTime(r.endTime)) || ":"}</td>
           <td><div class="pdf-cell-flex"><span>${r.endKm !== "" && r.endKm !== undefined ? escapeHtml(r.endKm) : ""}</span><span>KM</span></div></td>
-          <td>${etagOk ? "☑" : "異"}</td>
-          <td>${extOk ? "☑" : "異"}</td>
-          <td>${intOk ? "☑" : "異"}</td>
-          <td>${fmd.m}</td>
-          <td>${fmd.d}</td>
+          <td>${(r.etag === true || r.etag === "正常") ? "☑" : "異"}</td>
+          <td>${(r.exterior === true || r.exterior === "正常") ? "☑" : "異"}</td>
+          <td>${(r.interior === true || r.interior === "正常") ? "☑" : "異"}</td>
+          <td>${fmd.m}</td><td>${fmd.d}</td>
           <td><div class="pdf-cell-flex"><span>${r.fuelAmount ? escapeHtml(r.fuelAmount) : ""}</span><span>元</span></div></td>
           <td>${escapeHtml(r.managerSign || "")}</td>
         </tr>`;
       } else {
         html += `<tr>
-          <td>${idx}</td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td>□是</td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td>:</td>
-          <td><div class="pdf-cell-flex"><span></span><span>KM</span></div></td>
-          <td>:</td>
-          <td><div class="pdf-cell-flex"><span></span><span>KM</span></div></td>
-          <td>□</td>
-          <td>□</td>
-          <td>□</td>
-          <td></td>
-          <td></td>
-          <td><div class="pdf-cell-flex"><span></span><span>元</span></div></td>
-          <td></td>
+          <td>${idx}</td><td></td><td></td><td></td><td>□是</td><td></td><td></td><td></td><td>:</td>
+          <td><div class="pdf-cell-flex"><span></span><span>KM</span></div></td><td>:</td>
+          <td><div class="pdf-cell-flex"><span></span><span>KM</span></div></td><td>□</td><td>□</td><td>□</td>
+          <td></td><td></td><td><div class="pdf-cell-flex"><span></span><span>元</span></div></td><td></td>
         </tr>`;
       }
     }
-    tbody.innerHTML = html;
-    document.getElementById("sheetNotesList").innerHTML =
-      `試乘車點檢異處說明／處理：${notes.length ? escapeHtml(notes.join("； ")) : ""}`;
+    document.getElementById("sheetBody").innerHTML = html;
+    document.getElementById("sheetNotesList").innerHTML = `試乘車點檢異處說明／處理：${notes.length ? escapeHtml(notes.join("； ")) : ""}`;
   }
 
   function changePage(delta) {
-    const list = getRecordsForModel(state.currentModel);
-    const totalPages = Math.max(1, Math.ceil(list.length / 15));
+    const totalPages = Math.max(1, Math.ceil(getRecordsForModel(state.currentModel).length / 15));
     state.currentPage = Math.min(totalPages, Math.max(1, state.currentPage + delta));
     renderSheet();
   }
@@ -1317,23 +859,17 @@
     e.preventDefault();
     const startKm = Number(document.getElementById("f-startKm").value);
     const endKm = Number(document.getElementById("f-endKm").value);
-    if (endKm < startKm) {
-      alert("結束里程不能小於開始里程！");
-      return;
-    }
+    if (endKm < startKm) { alert("結束里程不能小於開始里程！"); return; }
 
     const payload = {
-      model: state.currentModel,
-      mode: state.currentMode,
+      model: state.currentModel, mode: state.currentMode,
       consultant: document.getElementById("f-advisor").value,
       customer: document.getElementById("f-customer").value.trim(),
       consent: document.getElementById("f-consent").checked,
       dms: document.getElementById("f-dms").value.trim(),
       date: document.getElementById("f-date").value,
       startTime: document.getElementById("f-startTime").value,
-      startKm: startKm,
-      endTime: document.getElementById("f-endTime").value,
-      endKm: endKm,
+      startKm, endTime: document.getElementById("f-endTime").value, endKm,
       etag: document.getElementById("f-etag").checked,
       exterior: document.getElementById("f-exterior").checked,
       interior: document.getElementById("f-interior").checked,
@@ -1344,17 +880,10 @@
     };
 
     const car = state.cars.find(c => c.model === state.currentModel);
-    if (car) {
-      car.lastDate = "";
-      car.lastAdvisor = "";
-      car.lastEndTime = "";
-      car.lastEndKm = "";
-    }
+    if (car) { car.lastDate = ""; car.lastAdvisor = ""; car.lastEndTime = ""; car.lastEndKm = ""; }
 
     state.records.push(payload);
-    saveLocal();
-    renderStatus();
-    renderSheet();
+    saveLocal(); renderStatus(); renderSheet();
     showToast("試乘紀錄已送出，正在同步雲端...");
     resetRecordForm();
     await postToCloud("addRecord", payload);
@@ -1363,18 +892,7 @@
   function resetRecordForm() {
     document.getElementById("recordForm").reset();
     document.getElementById("f-date").value = todayStr();
-    setMode("試乘");
-    prefillStartKm();
-  }
-
-  function buildGoogleCalendarUrl(b) {
-    const [startStr, endStr] = (b.slot || "10:00-11:00").split("-");
-    const dateClean = formatDate(b.date).replace(/-/g, "");
-    const st = startStr.replace(":", "") + "00";
-    const et = endStr.replace(":", "") + "00";
-    const title = encodeURIComponent(`【SUZUKI預約試乘】${b.model} - ${b.customer}`);
-    const details = encodeURIComponent(`車型：${b.model}\n客戶：${b.customer}\n負責業務：${b.consultant}\n時段：${b.slot}`);
-    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dateClean}T${st}/${dateClean}T${et}&details=${details}`;
+    setMode("試乘"); prefillStartKm();
   }
 
   function renderBookings() {
@@ -1384,41 +902,80 @@
       return;
     }
     tbody.innerHTML = [...state.bookings].reverse().map(b => {
-      const gcal = buildGoogleCalendarUrl(b);
+      const id = String(b.id || b.timestamp || "");
       return `<tr>
         <td>${escapeHtml(b.model)}</td>
         <td>${escapeHtml(formatDate(b.date))}</td>
         <td>${escapeHtml(b.slot)}</td>
         <td>${escapeHtml(b.customer)}</td>
         <td>${escapeHtml(b.consultant)}</td>
-        <td><a class="btn-success" href="${gcal}" target="_blank" rel="noopener">加入 Google 日曆</a></td>
+        <td style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap; border-left:none;">
+          <button type="button" class="btn-warning" onclick="startEditBooking('${escapeAttr(id)}')">修改</button>
+          <button type="button" class="btn-danger" onclick="cancelBooking('${escapeAttr(id)}')">取消預約</button>
+        </td>
       </tr>`;
     }).join("");
+  }
+
+  function startEditBooking(id) {
+    const b = state.bookings.find(x => String(x.id || x.timestamp) === String(id));
+    if (!b) return;
+    state.editingBookingId = id;
+    document.getElementById("b-model").value = b.model;
+    document.getElementById("b-date").value = formatDate(b.date);
+    document.getElementById("b-slot").value = b.slot;
+    document.getElementById("b-customer").value = b.customer;
+    document.getElementById("b-advisor").value = b.consultant;
+    document.getElementById("bookingFormTitle").textContent = `修改預約（原客戶：${b.customer}）`;
+    document.getElementById("bookingSubmitBtn").textContent = "儲存修改並同步日曆";
+    document.getElementById("bookingCancelEditBtn").style.display = "inline-block";
+    checkBookingConflictUI();
+    window.scrollTo({ top: document.getElementById("panel-booking").offsetTop - 20, behavior: "smooth" });
+  }
+
+  function cancelEditBooking() {
+    state.editingBookingId = null;
+    document.getElementById("b-customer").value = "";
+    document.getElementById("bookingFormTitle").textContent = "預約試乘與 Google 日曆自動邀請";
+    document.getElementById("bookingSubmitBtn").textContent = "建立預約並發送日曆邀請";
+    document.getElementById("bookingCancelEditBtn").style.display = "none";
+    checkBookingConflictUI();
+  }
+
+  async function cancelBooking(id) {
+    const idx = state.bookings.findIndex(x => String(x.id || x.timestamp) === String(id));
+    if (idx === -1) return;
+    const b = state.bookings[idx];
+    if (!confirm(`確定要取消「${b.model}」${formatDate(b.date)} ${b.slot}（客戶：${b.customer}）的預約嗎？\n確定後將同步刪除 Google 日曆邀請與提醒。`)) return;
+
+    state.bookings.splice(idx, 1);
+    saveLocal(); renderBookings();
+    if (state.editingBookingId === id) cancelEditBooking();
+    checkBookingConflictUI();
+    showToast("已取消預約，正在同步刪除 Google 日曆提醒...");
+    await postToCloud("deleteBooking", { id: b.id || b.timestamp });
   }
 
   function parseSlotMinutes(slot) {
     const [startStr, endStr] = (slot || "").split("-");
     if (!startStr || !endStr) return null;
-    const toMin = t => {
-      const [h, m] = t.trim().split(":").map(Number);
-      return h * 60 + m;
-    };
+    const toMin = t => { const [h, m] = t.trim().split(":").map(Number); return h * 60 + m; };
     return { start: toMin(startStr), end: toMin(endStr) };
   }
 
-  // 僅在「同時段真的重疊」時提醒，避免連續時段（例如 09:30-10:30 與 10:30-11:30）誤報
   function findBookingConflicts(model, date, slot) {
     const target = parseSlotMinutes(slot);
     if (!model || !date || !target) return [];
-
     return state.bookings
-      .filter(b => b.model === model && formatDate(b.date) === date)
+      .filter(b => {
+        const bid = String(b.id || b.timestamp || "");
+        if (state.editingBookingId && bid === String(state.editingBookingId)) return false;
+        return b.model === model && formatDate(b.date) === date;
+      })
       .map(b => {
         const cur = parseSlotMinutes(b.slot);
         if (!cur) return null;
-        const isOverlap = target.start < cur.end && target.end > cur.start;
-        if (isOverlap) return { booking: b, type: "overlap", gap: 0 };
-        return null;
+        return (target.start < cur.end && target.end > cur.start) ? { booking: b } : null;
       })
       .filter(Boolean);
   }
@@ -1430,23 +987,14 @@
     const date = document.getElementById("b-date").value;
     const slot = document.getElementById("b-slot").value;
     const conflicts = findBookingConflicts(model, date, slot);
-
-    if (conflicts.length === 0) {
-      alertEl.style.display = "none";
-      alertEl.innerHTML = "";
-      return;
-    }
-
+    if (conflicts.length === 0) { alertEl.style.display = "none"; alertEl.innerHTML = ""; return; }
     alertEl.style.display = "block";
     alertEl.style.background = "#fee2e2";
     alertEl.style.color = "#991b1b";
     alertEl.style.border = "1px solid #fecaca";
-
-    const lines = conflicts.map(c => {
-      const b = c.booking;
-      return `<div>【時段重疊】 ${escapeHtml(b.slot)}｜客戶：${escapeHtml(b.customer)}｜業務：${escapeHtml(b.consultant)}</div>`;
-    }).join("");
-
+    const lines = conflicts.map(c =>
+      `<div>【時段重疊】 ${escapeHtml(c.booking.slot)}｜客戶：${escapeHtml(c.booking.customer)}｜業務：${escapeHtml(c.booking.consultant)}</div>`
+    ).join("");
     alertEl.innerHTML = `<div style="margin-bottom:4px;">⚠️ 注意：${escapeHtml(model)} 在 ${escapeHtml(date)} 已有重疊的預約：</div>${lines}`;
   }
 
@@ -1460,61 +1008,44 @@
 
     const conflicts = findBookingConflicts(model, date, slot);
     if (conflicts.length > 0) {
-      const msgLines = conflicts.map(c => {
-        const b = c.booking;
-        return `- ${b.slot}（時段重疊）：${b.customer} / 業務：${b.consultant}`;
-      }).join("\n");
-
-      const ok = confirm(
-        `⚠️ 提醒：${model} 在 ${date} 已有以下重疊的預約：\n\n${msgLines}\n\n是否仍要繼續建立這筆預約？`
-      );
-      if (!ok) return;
+      const msgLines = conflicts.map(c => `- ${c.booking.slot}：${c.booking.customer} / 業務：${c.booking.consultant}`).join("\n");
+      if (!confirm(`⚠️ 提醒：${model} 在 ${date} 已有以下重疊的預約：\n\n${msgLines}\n\n是否仍要繼續儲存？`)) return;
     }
 
-    const payload = { model, date, slot, customer, consultant };
-    state.bookings.push(payload);
-    saveLocal();
-    renderBookings();
-    document.getElementById("b-customer").value = "";
-    checkBookingConflictUI();
-    showToast("預約已建立！可點擊「加入 Google 日曆」同步提醒");
-    await postToCloud("addBooking", payload);
+    if (state.editingBookingId) {
+      const idx = state.bookings.findIndex(x => String(x.id || x.timestamp) === String(state.editingBookingId));
+      const id = state.editingBookingId;
+      if (idx !== -1) state.bookings[idx] = { ...state.bookings[idx], model, date, slot, customer, consultant, id };
+      saveLocal(); renderBookings(); cancelEditBooking();
+      showToast("預約已修改，正在同步更新 Google 日曆...");
+      await postToCloud("updateBooking", { id, model, date, slot, customer, consultant });
+    } else {
+      const id = "BK_" + Date.now();
+      const payload = { id, model, date, slot, customer, consultant };
+      state.bookings.push(payload);
+      saveLocal(); renderBookings();
+      document.getElementById("b-customer").value = "";
+      checkBookingConflictUI();
+      showToast("預約已建立，正在發送 Google 日曆邀請...");
+      await postToCloud("addBooking", payload);
+    }
   }
 
   function renderAdmin() {
-    const carsEl = document.getElementById("adminCarsList");
-    carsEl.innerHTML = state.cars.map((c, idx) => {
+    document.getElementById("adminCarsList").innerHTML = state.cars.map((c, idx) => {
       const st = getEffectiveStatus(c.model);
       const advOptions = `<option value="">-- 未指定 --</option>` + state.advisors.map(a =>
-        `<option value="${escapeAttr(a)}" ${a === st.advisor ? "selected" : ""}>${escapeHtml(a)}</option>`
+        `<option value="${escapeAttr(a.name)}" ${a.name === st.advisor ? "selected" : ""}>${escapeHtml(a.name)}</option>`
       ).join("");
       return `
         <div class="car-edit-card">
           <div class="car-edit-grid">
-            <div>
-              <label>目前車型</label>
-              <input type="text" id="car-model-${idx}" value="${escapeAttr(c.model)}" style="width:100%;" />
-            </div>
-            <div>
-              <label>車牌號碼</label>
-              <input type="text" id="car-plate-${idx}" value="${escapeAttr(c.plate)}" style="width:100%;" />
-            </div>
-            <div>
-              <label>最後填入日期</label>
-              <input type="date" id="car-date-${idx}" value="${escapeAttr(formatDate(st.date))}" style="width:100%;" />
-            </div>
-            <div>
-              <label>上一手試乘業務</label>
-              <select id="car-advisor-${idx}" style="width:100%;">${advOptions}</select>
-            </div>
-            <div>
-              <label>試乘結束時間</label>
-              <input type="time" id="car-time-${idx}" value="${escapeAttr(formatTime(st.endTime))}" style="width:100%;" />
-            </div>
-            <div>
-              <label>試乘結束里程 (KM)</label>
-              <input type="number" id="car-km-${idx}" value="${escapeAttr(st.endKm)}" min="0" placeholder="例如：12345" style="width:100%;" />
-            </div>
+            <div><label>目前車型</label><input type="text" id="car-model-${idx}" value="${escapeAttr(c.model)}" style="width:100%;" /></div>
+            <div><label>車牌號碼</label><input type="text" id="car-plate-${idx}" value="${escapeAttr(c.plate)}" style="width:100%;" /></div>
+            <div><label>最後填入日期</label><input type="date" id="car-date-${idx}" value="${escapeAttr(formatDate(st.date))}" style="width:100%;" /></div>
+            <div><label>上一手試乘業務</label><select id="car-advisor-${idx}" style="width:100%;">${advOptions}</select></div>
+            <div><label>試乘結束時間</label><input type="time" id="car-time-${idx}" value="${escapeAttr(formatTime(st.endTime))}" style="width:100%;" /></div>
+            <div><label>試乘結束里程 (KM)</label><input type="number" id="car-km-${idx}" value="${escapeAttr(st.endKm)}" min="0" style="width:100%;" /></div>
           </div>
           <div style="display:flex; gap:8px; justify-content:flex-end;">
             <button class="btn-success" onclick="saveCar(${idx})">儲存此車型與狀態</button>
@@ -1524,10 +1055,10 @@
       `;
     }).join("");
 
-    const advEl = document.getElementById("adminAdvisorsList");
-    advEl.innerHTML = state.advisors.map((name, idx) => `
+    document.getElementById("adminAdvisorsList").innerHTML = state.advisors.map((a, idx) => `
       <div class="list-row">
-        <input type="text" id="adv-name-${idx}" value="${escapeAttr(name)}" />
+        <input type="text" id="adv-name-${idx}" value="${escapeAttr(a.name)}" placeholder="業務姓名" />
+        <input type="email" id="adv-email-${idx}" value="${escapeAttr(a.email || "")}" placeholder="Google 信箱 (Gmail)" style="flex:2;" />
         <button class="btn-success" onclick="saveAdvisor(${idx})">儲存</button>
         <button class="btn-danger" onclick="deleteAdvisor(${idx})">刪除</button>
       </div>
@@ -1543,11 +1074,9 @@
     const lastEndTime = document.getElementById(`car-time-${idx}`).value;
     const lastEndKm = document.getElementById(`car-km-${idx}`).value.trim();
     if (!model) return;
-
     state.cars[idx] = { model, plate, lastDate, lastAdvisor, lastEndTime, lastEndKm };
     if (state.currentModel === oldModel) state.currentModel = model;
-    saveLocal();
-    renderAll();
+    saveLocal(); renderAll();
     showToast("已更新車型與狀態看板，正在同步雲端...");
     await postToCloud("updatePlate", { oldModel, model, plate, lastDate, lastAdvisor, lastEndTime, lastEndKm });
   }
@@ -1559,8 +1088,7 @@
     state.cars.push({ model, plate, lastDate: "", lastAdvisor: "", lastEndTime: "", lastEndKm: "" });
     document.getElementById("newCarModel").value = "";
     document.getElementById("newCarPlate").value = "";
-    saveLocal();
-    renderAll();
+    saveLocal(); renderAll();
     showToast("已新增車型，正在同步雲端...");
     await postToCloud("addCar", { model, plate });
   }
@@ -1569,46 +1097,40 @@
     const model = state.cars[idx]?.model;
     if (!model || !confirm(`確定要刪除「${model}」？`)) return;
     state.cars.splice(idx, 1);
-    if (!state.cars.some(c => c.model === state.currentModel)) {
-      state.currentModel = state.cars[0]?.model || "";
-    }
-    saveLocal();
-    renderAll();
+    if (!state.cars.some(c => c.model === state.currentModel)) state.currentModel = state.cars[0]?.model || "";
+    saveLocal(); renderAll();
     showToast("已刪除車型，正在同步雲端...");
     await postToCloud("deleteCar", { model });
   }
 
   async function saveAdvisor(idx) {
-    const oldName = state.advisors[idx];
+    const oldName = state.advisors[idx].name;
     const name = document.getElementById(`adv-name-${idx}`).value.trim();
+    const email = document.getElementById(`adv-email-${idx}`).value.trim();
     if (!name) return;
-    state.advisors[idx] = name;
-    saveLocal();
-    populateAdvisorSelects();
-    renderAdmin();
-    showToast("已更新業務姓名，正在同步雲端...");
-    await postToCloud("updateAdvisor", { oldName, name });
+    state.advisors[idx] = { name, email };
+    saveLocal(); populateAdvisorSelects(); renderAdmin();
+    showToast("已更新業務資料，正在同步雲端...");
+    await postToCloud("updateAdvisor", { oldName, name, email });
   }
 
   async function addAdvisor() {
     const name = document.getElementById("newAdvisorName").value.trim();
+    const email = document.getElementById("newAdvisorEmail").value.trim();
     if (!name) return;
-    state.advisors.push(name);
+    state.advisors.push({ name, email });
     document.getElementById("newAdvisorName").value = "";
-    saveLocal();
-    populateAdvisorSelects();
-    renderAdmin();
+    document.getElementById("newAdvisorEmail").value = "";
+    saveLocal(); populateAdvisorSelects(); renderAdmin();
     showToast("已新增業務，正在同步雲端...");
-    await postToCloud("addAdvisor", { name });
+    await postToCloud("addAdvisor", { name, email });
   }
 
   async function deleteAdvisor(idx) {
-    const name = state.advisors[idx];
+    const name = state.advisors[idx]?.name;
     if (!name || !confirm(`確定要刪除業務「${name}」？`)) return;
     state.advisors.splice(idx, 1);
-    saveLocal();
-    populateAdvisorSelects();
-    renderAdmin();
+    saveLocal(); populateAdvisorSelects(); renderAdmin();
     showToast("已刪除業務，正在同步雲端...");
     await postToCloud("deleteAdvisor", { name });
   }
@@ -1644,9 +1166,7 @@
     const s = String(val);
     if (s.includes("T")) {
       const d = new Date(s);
-      if (!isNaN(d)) {
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-      }
+      if (!isNaN(d)) return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
       return s.slice(0, 10);
     }
     return s;
@@ -1663,27 +1183,18 @@
   }
 
   function escapeHtml(s) {
-    return String(s ?? "").replace(/[&<>"']/g, m => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[m]));
+    return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   }
   function escapeAttr(s) { return escapeHtml(s); }
 
   function renderAll() {
-    if (!state.currentModel && state.cars.length > 0) {
-      state.currentModel = state.cars[0].model;
-    }
-    renderModelBar();
-    renderStatus();
-    populateAdvisorSelects();
-    renderSheet();
-    renderBookings();
+    if (!state.currentModel && state.cars.length > 0) state.currentModel = state.cars[0].model;
+    renderModelBar(); renderStatus(); populateAdvisorSelects();
+    renderSheet(); renderBookings();
     if (state.adminUnlocked) renderAdmin();
-    prefillStartKm();
-    checkBookingConflictUI();
+    prefillStartKm(); checkBookingConflictUI();
   }
 
-  // 初始化
   document.getElementById("f-date").value = todayStr();
   document.getElementById("b-date").value = todayStr();
   document.getElementById("b-model").addEventListener("change", checkBookingConflictUI);
