@@ -432,10 +432,8 @@
 </nav>
 
 <main>
-  <!-- 車型切換列 -->
   <div id="modelBar" class="model-bar"></div>
 
-  <!-- 車輛即時交接狀態看板 -->
   <div class="status-grid">
     <div class="stat-card">
       <div class="stat-label">目前車型</div>
@@ -648,7 +646,6 @@
         </div>
       </div>
 
-      <!-- 預約衝突 / 間隔不到 1 小時即時提醒 -->
       <div id="bookingConflictAlert" style="display:none; margin-top:12px; padding:10px 12px; border-radius:6px; font-size:13px; font-weight:600;"></div>
 
       <div style="margin-top: 14px;">
@@ -1046,7 +1043,6 @@
     }).join("");
   }
 
-  // 將 "10:00-11:00" 轉成開始與結束的分鐘數
   function parseSlotMinutes(slot) {
     const [startStr, endStr] = (slot || "").split("-");
     if (!startStr || !endStr) return null;
@@ -1057,7 +1053,6 @@
     return { start: toMin(startStr), end: toMin(endStr) };
   }
 
-  // 檢查同車型、同日期是否有重疊或間隔不到 1 小時（60 分鐘）
   function findBookingConflicts(model, date, slot) {
     const target = parseSlotMinutes(slot);
     if (!model || !date || !target) return [];
@@ -1067,26 +1062,18 @@
       .map(b => {
         const cur = parseSlotMinutes(b.slot);
         if (!cur) return null;
-
         const isOverlap = target.start < cur.end && target.end > cur.start;
         const gap = Math.max(target.start - cur.end, cur.start - target.end);
-
-        if (isOverlap) {
-          return { booking: b, type: "overlap", gap: 0 };
-        }
-        if (gap < 60) {
-          return { booking: b, type: "close", gap };
-        }
+        if (isOverlap) return { booking: b, type: "overlap", gap: 0 };
+        if (gap < 60) return { booking: b, type: "close", gap };
         return null;
       })
       .filter(Boolean);
   }
 
-  // 即時更新表單下方的警告訊息
   function checkBookingConflictUI() {
     const alertEl = document.getElementById("bookingConflictAlert");
     if (!alertEl) return;
-
     const model = document.getElementById("b-model").value;
     const date = document.getElementById("b-date").value;
     const slot = document.getElementById("b-slot").value;
@@ -1169,17 +1156,19 @@
   }
 
   async function saveCar(idx) {
+    const oldModel = state.cars[idx].model;
     const model = document.getElementById(`car-model-${idx}`).value.trim();
     const plate = document.getElementById(`car-plate-${idx}`).value.trim();
     if (!model) return;
     state.cars[idx] = { model, plate };
+    if (state.currentModel === oldModel) state.currentModel = model;
     saveLocal();
     renderAll();
-    showToast("已更新車型與車牌");
-    await postToCloud("updatePlate", { model, plate });
+    showToast("已更新車型與車牌，正在同步雲端...");
+    await postToCloud("updatePlate", { oldModel, model, plate });
   }
 
-  function addCar() {
+  async function addCar() {
     const model = document.getElementById("newCarModel").value.trim();
     const plate = document.getElementById("newCarPlate").value.trim();
     if (!model) return;
@@ -1188,30 +1177,36 @@
     document.getElementById("newCarPlate").value = "";
     saveLocal();
     renderAll();
-    showToast("已新增車型（本地儲存）");
+    showToast("已新增車型，正在同步雲端...");
+    await postToCloud("addCar", { model, plate });
   }
 
-  function deleteCar(idx) {
-    if (!confirm("確定要刪除此車型？")) return;
+  async function deleteCar(idx) {
+    const model = state.cars[idx]?.model;
+    if (!model || !confirm(`確定要刪除「${model}」？`)) return;
     state.cars.splice(idx, 1);
     if (!state.cars.some(c => c.model === state.currentModel)) {
       state.currentModel = state.cars[0]?.model || "";
     }
     saveLocal();
     renderAll();
+    showToast("已刪除車型，正在同步雲端...");
+    await postToCloud("deleteCar", { model });
   }
 
-  function saveAdvisor(idx) {
+  async function saveAdvisor(idx) {
+    const oldName = state.advisors[idx];
     const name = document.getElementById(`adv-name-${idx}`).value.trim();
     if (!name) return;
     state.advisors[idx] = name;
     saveLocal();
     populateAdvisorSelects();
     renderAdmin();
-    showToast("已更新業務姓名");
+    showToast("已更新業務姓名，正在同步雲端...");
+    await postToCloud("updateAdvisor", { oldName, name });
   }
 
-  function addAdvisor() {
+  async function addAdvisor() {
     const name = document.getElementById("newAdvisorName").value.trim();
     if (!name) return;
     state.advisors.push(name);
@@ -1219,15 +1214,19 @@
     saveLocal();
     populateAdvisorSelects();
     renderAdmin();
-    showToast("已新增業務");
+    showToast("已新增業務，正在同步雲端...");
+    await postToCloud("addAdvisor", { name });
   }
 
-  function deleteAdvisor(idx) {
-    if (!confirm("確定要刪除此業務？")) return;
+  async function deleteAdvisor(idx) {
+    const name = state.advisors[idx];
+    if (!name || !confirm(`確定要刪除業務「${name}」？`)) return;
     state.advisors.splice(idx, 1);
     saveLocal();
     populateAdvisorSelects();
     renderAdmin();
+    showToast("已刪除業務，正在同步雲端...");
+    await postToCloud("deleteAdvisor", { name });
   }
 
   function exportCSV() {
