@@ -410,7 +410,7 @@
     </div>
   </section>
 
-  <!-- 分頁3：預約試乘（自動邀請業務 Gmail 並同步修改/取消） -->
+  <!-- 分頁3：預約試乘（自訂開始時間 + 試乘時長） -->
   <section id="panel-booking" class="panel">
     <div class="section-title">
       <span id="bookingFormTitle">預約試乘與 Google 日曆自動邀請</span>
@@ -427,32 +427,31 @@
           <input id="b-date" type="date" required />
         </div>
         <div class="form-group">
-          <label for="b-slot">預約時段（08:30–21:00）</label>
-          <select id="b-slot" required>
-            <option value="08:30-09:30">08:30 - 09:30</option>
-            <option value="09:00-10:00">09:00 - 10:00</option>
-            <option value="09:30-10:30">09:30 - 10:30</option>
-            <option value="10:00-11:00">10:00 - 11:00</option>
-            <option value="10:30-11:30">10:30 - 11:30</option>
-            <option value="11:00-12:00">11:00 - 12:00</option>
-            <option value="11:30-12:30">11:30 - 12:30</option>
-            <option value="12:00-13:00">12:00 - 13:00</option>
-            <option value="12:30-13:30">12:30 - 13:30</option>
-            <option value="13:00-14:00">13:00 - 14:00</option>
-            <option value="13:30-14:30">13:30 - 14:30</option>
-            <option value="14:00-15:00">14:00 - 15:00</option>
-            <option value="14:30-15:30">14:30 - 15:30</option>
-            <option value="15:00-16:00">15:00 - 16:00</option>
-            <option value="15:30-16:30">15:30 - 16:30</option>
-            <option value="16:00-17:00">16:00 - 17:00</option>
-            <option value="16:30-17:30">16:30 - 17:30</option>
-            <option value="17:00-18:00">17:00 - 18:00</option>
-            <option value="17:30-18:30">17:30 - 18:30</option>
-            <option value="18:00-19:00">18:00 - 19:00</option>
-            <option value="18:30-19:30">18:30 - 19:30</option>
-            <option value="19:00-20:00">19:00 - 20:00</option>
-            <option value="19:30-20:30">19:30 - 20:30</option>
-            <option value="20:00-21:00">20:00 - 21:00</option>
+          <label for="b-start">開始時間</label>
+          <select id="b-start" required>
+            <option value="08:30">08:30</option><option value="09:00">09:00</option>
+            <option value="09:30">09:30</option><option value="10:00">10:00</option>
+            <option value="10:30">10:30</option><option value="11:00">11:00</option>
+            <option value="11:30">11:30</option><option value="12:00">12:00</option>
+            <option value="12:30">12:30</option><option value="13:00">13:00</option>
+            <option value="13:30">13:30</option><option value="14:00">14:00</option>
+            <option value="14:30">14:30</option><option value="15:00">15:00</option>
+            <option value="15:30">15:30</option><option value="16:00">16:00</option>
+            <option value="16:30">16:30</option><option value="17:00">17:00</option>
+            <option value="17:30">17:30</option><option value="18:00">18:00</option>
+            <option value="18:30">18:30</option><option value="19:00">19:00</option>
+            <option value="19:30">19:30</option><option value="20:00">20:00</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="b-duration">試乘時長</label>
+          <select id="b-duration" required>
+            <option value="30">30 分鐘</option>
+            <option value="60" selected>1 小時</option>
+            <option value="90">1.5 小時</option>
+            <option value="120">2 小時</option>
+            <option value="150">2.5 小時</option>
+            <option value="180">3 小時</option>
           </select>
         </div>
         <div class="form-group">
@@ -465,7 +464,8 @@
         </div>
       </div>
 
-      <div id="bookingConflictAlert" style="display:none; margin-top:12px; padding:10px 12px; border-radius:6px; font-size:13px; font-weight:600;"></div>
+      <div id="bookingSlotPreview" style="margin-top:8px; font-size:13px; font-weight:600; color:#003399;"></div>
+      <div id="bookingConflictAlert" style="display:none; margin-top:10px; padding:10px 12px; border-radius:6px; font-size:13px; font-weight:600;"></div>
 
       <div style="margin-top: 14px; display:flex; gap:10px; flex-wrap:wrap;">
         <button id="bookingSubmitBtn" type="submit" class="btn-primary">建立預約並發送日曆邀請</button>
@@ -571,7 +571,6 @@
     { name: "洪瑞明", email: "" }
   ];
 
-  // 相容舊版純字串陣列格式
   function normalizeAdvisors(list) {
     if (!Array.isArray(list) || list.length === 0) return DEFAULT_ADVISORS;
     return list.map(item => typeof item === "string"
@@ -917,13 +916,45 @@
     }).join("");
   }
 
+  function parseSlotMinutes(slot) {
+    const [startStr, endStr] = (slot || "").split("-");
+    if (!startStr || !endStr) return null;
+    const toMin = t => { const [h, m] = t.trim().split(":").map(Number); return h * 60 + m; };
+    return { start: toMin(startStr), end: toMin(endStr) };
+  }
+
+  function getSelectedSlot() {
+    const startStr = document.getElementById("b-start").value;
+    const durMin = Number(document.getElementById("b-duration").value || 60);
+    const [h, m] = startStr.split(":").map(Number);
+    const endTotal = Math.min(h * 60 + m + durMin, 21 * 60);
+    const eh = String(Math.floor(endTotal / 60)).padStart(2, "0");
+    const em = String(endTotal % 60).padStart(2, "0");
+    return `${startStr}-${eh}:${em}`;
+  }
+
+  function applySlotToForm(slot) {
+    const parsed = parseSlotMinutes(slot);
+    if (!parsed) return;
+    const sh = String(Math.floor(parsed.start / 60)).padStart(2, "0");
+    const sm = String(parsed.start % 60).padStart(2, "0");
+    const dur = parsed.end - parsed.start;
+    document.getElementById("b-start").value = `${sh}:${sm}`;
+    const durSel = document.getElementById("b-duration");
+    if ([...durSel.options].some(o => Number(o.value) === dur)) {
+      durSel.value = String(dur);
+    } else {
+      durSel.value = "60";
+    }
+  }
+
   function startEditBooking(id) {
     const b = state.bookings.find(x => String(x.id || x.timestamp) === String(id));
     if (!b) return;
     state.editingBookingId = id;
     document.getElementById("b-model").value = b.model;
     document.getElementById("b-date").value = formatDate(b.date);
-    document.getElementById("b-slot").value = b.slot;
+    applySlotToForm(b.slot);
     document.getElementById("b-customer").value = b.customer;
     document.getElementById("b-advisor").value = b.consultant;
     document.getElementById("bookingFormTitle").textContent = `修改預約（原客戶：${b.customer}）`;
@@ -956,13 +987,6 @@
     await postToCloud("deleteBooking", { id: b.id || b.timestamp });
   }
 
-  function parseSlotMinutes(slot) {
-    const [startStr, endStr] = (slot || "").split("-");
-    if (!startStr || !endStr) return null;
-    const toMin = t => { const [h, m] = t.trim().split(":").map(Number); return h * 60 + m; };
-    return { start: toMin(startStr), end: toMin(endStr) };
-  }
-
   function findBookingConflicts(model, date, slot) {
     const target = parseSlotMinutes(slot);
     if (!model || !date || !target) return [];
@@ -982,10 +1006,13 @@
 
   function checkBookingConflictUI() {
     const alertEl = document.getElementById("bookingConflictAlert");
+    const previewEl = document.getElementById("bookingSlotPreview");
     if (!alertEl) return;
     const model = document.getElementById("b-model").value;
     const date = document.getElementById("b-date").value;
-    const slot = document.getElementById("b-slot").value;
+    const slot = getSelectedSlot();
+    if (previewEl) previewEl.textContent = `目前選擇時段：${slot}（最晚至 21:00）`;
+
     const conflicts = findBookingConflicts(model, date, slot);
     if (conflicts.length === 0) { alertEl.style.display = "none"; alertEl.innerHTML = ""; return; }
     alertEl.style.display = "block";
@@ -1002,7 +1029,7 @@
     e.preventDefault();
     const model = document.getElementById("b-model").value;
     const date = document.getElementById("b-date").value;
-    const slot = document.getElementById("b-slot").value;
+    const slot = getSelectedSlot();
     const customer = document.getElementById("b-customer").value.trim();
     const consultant = document.getElementById("b-advisor").value;
 
@@ -1199,7 +1226,8 @@
   document.getElementById("b-date").value = todayStr();
   document.getElementById("b-model").addEventListener("change", checkBookingConflictUI);
   document.getElementById("b-date").addEventListener("change", checkBookingConflictUI);
-  document.getElementById("b-slot").addEventListener("change", checkBookingConflictUI);
+  document.getElementById("b-start").addEventListener("change", checkBookingConflictUI);
+  document.getElementById("b-duration").addEventListener("change", checkBookingConflictUI);
   renderAll();
   loadFromCloud();
 </script>
