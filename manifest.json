@@ -1,0 +1,21 @@
+{
+  "short_name": "SUZUKI 試乘",
+  "name": "SUZUKI 順利通汽車｜電子試乘預約管理系統",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "index.html",
+  "background_color": "#003399",
+  "theme_color": "#003399",
+  "display": "standalone",
+  "orientation": "portrait"
+}
